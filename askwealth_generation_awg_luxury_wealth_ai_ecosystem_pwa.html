@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#041511" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AWG | AskWealth Generation — Luxury Wealth &amp; AI Ecosystem</title>
+
+  <!-- Google Fonts: Inter & Cinzel for Luxury Gold Accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            luxury: ['Cinzel', 'Georgia', 'serif']
+          },
+          colors: {
+            emeraldDeep: '#041511',
+            emeraldRich: '#072920',
+            gold24k: '#d4af37',
+            goldLight: '#fde68a',
+            obsidian: '#030d0b'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Luxury Emerald & 24K Gold Glassmorphism Theme */
+    :root {
+      --gold-grad: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+      --emerald-grad: linear-gradient(135deg, #064e3b 0%, #022c22 55%, #011612 100%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #020b09;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Ambient Luxury Background Glow */
+    .luxury-bg {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.22), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 95%, rgba(6, 95, 70, 0.28), transparent 55%),
+        #030d0b;
+    }
+
+    /* Glassmorphic Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(11, 41, 32, 0.72), rgba(4, 18, 14, 0.86));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* 24K Gold Gradient Text & Buttons */
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: var(--gold-grad);
+      color: #05130f;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover:not(:disabled) {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 24px rgba(212, 175, 55, 0.5);
+    }
+
+    .gold-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .emerald-btn {
+      background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .emerald-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    /* Hide Scrollbars Cleanly While Allowing Scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Tab Views */
+    .tab-view {
+      display: none;
+      animation: fadeSlideUp 0.26s ease forwards;
+    }
+    .tab-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Push Toast Banner */
+    #push-toast {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transform: translateY(-140%);
+      opacity: 0;
+    }
+    #push-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Spin Wheel Pointer & Smooth Rotation */
+    #wheel-spinner {
+      transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+    }
+  </style>
+</head>
+<body class="luxury-bg flex items-center justify-center w-full h-full">
+
+  <!-- Full-Viewport PWA Shell -->
+  <div id="app-shell" class="relative w-full h-full max-w-md mx-auto flex flex-col bg-obsidian/90 sm:border-x sm:border-amber-500/20 shadow-[0_0_60px_rgba(0,0,0,0.9)] overflow-hidden">
+
+    <!-- ==============================================================
+         LUXURY LOGIN & REGISTRATION SCREEN (DEFAULT: admin / 123456)
+         ============================================================== -->
+    <div id="auth-screen" class="absolute inset-0 z-50 luxury-bg flex flex-col justify-between p-5 overflow-y-auto no-scrollbar">
+      <!-- Decorative Gold Halo -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-amber-400/15 blur-3xl"></div>
+
+      <!-- Top Brand & Fullscreen Control -->
+      <div class="relative z-10 flex items-center justify-between pt-1">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-2xl gold-btn flex items-center justify-center font-luxury font-extrabold text-sm">
+            AWG
+          </div>
+          <div>
+            <p class="font-luxury text-xs font-bold gold-text tracking-wider">ASKWEALTH GENERATION</p>
+            <p class="text-[10px] text-emerald-200/65">Luxury Wealth &amp; AI Ecosystem</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen" class="p-2 rounded-xl glass-card text-emerald-200 hover:text-amber-300 transition">
+          <i id="auth-fs-icon" data-lucide="maximize" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Center Auth Card -->
+      <div class="relative z-10 my-auto py-4">
+        <div class="text-center mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-400/15 text-amber-300 border border-amber-400/35">
+            <i data-lucide="crown" class="w-3 h-3"></i> Sovereign Member Access
+          </span>
+          <h1 class="font-luxury text-2xl font-extrabold gold-text mt-2.5 tracking-wide">AskWealth Vault</h1>
+          <p class="text-xs text-emerald-100/75 mt-1">Sign in or register your autonomous wealth account</p>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 border border-amber-400/35">
+          <!-- Mode Switcher Tabs -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/50 border border-white/10 mb-4">
+            <button type="button" id="auth-tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-xl text-xs font-bold gold-btn transition">
+              Sign In
+            </button>
+            <button type="button" id="auth-tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs font-semibold text-emerald-200/75 hover:text-white transition">
+              Create Account
+            </button>
+          </div>
+
+          <!-- Feedback Alert -->
+          <div id="auth-alert" class="hidden mb-3 px-3 py-2 rounded-xl text-[11px] font-medium border"></div>
+
+          <!-- LOGIN FORM -->
+          <form id="login-form" onsubmit="handleLoginSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Username or Email</label>
+              <div class="relative">
+                <i data-lucide="user" class="w-4 h-4 text-amber-300/80 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-username" type="text" value="admin" required autocomplete="username" placeholder="admin"
+                  class="w-full pl-10 pr-3.5 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Password</label>
+              <div class="relative">
+                <i data-lucide="lock" class="w-4 h-4 text-amber-300/80 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="login-password" type="password" value="123456" required autocomplete="current-password" placeholder="123456"
+                  class="w-full pl-10 pr-10 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="togglePasswordVisibility('login-password', 'login-eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-200/70 hover:text-amber-300">
+                  <i id="login-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px]">
+              <label class="inline-flex items-center gap-2 text-emerald-200/80 cursor-pointer">
+                <input id="login-remember" type="checkbox" checked class="rounded accent-amber-400" />
+                <span>Keep session active</span>
+              </label>
+              <button type="button" onclick="fillDefaultAdmin()" class="text-amber-300 font-semibold hover:underline">
+                Use Admin (123456)
+              </button>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-2xl gold-btn text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              <span>Unlock AskWealth Vault</span>
+            </button>
+
+            <div class="pt-2 border-t border-white/10 text-center">
+              <p class="text-[10px] text-emerald-200/65">
+                Default Credentials: <span class="text-amber-300 font-mono font-semibold">admin</span> / <span class="text-amber-300 font-mono font-semibold">123456</span>
+              </p>
+            </div>
+          </form>
+
+          <!-- REGISTRATION FORM -->
+          <form id="register-form" onsubmit="handleRegisterSubmit(event)" class="hidden space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Full Name</label>
+              <input id="reg-fullname" type="text" required placeholder="e.g. Sophia Laurent"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Username</label>
+                <input id="reg-username" type="text" required placeholder="sophia_awg"
+                  class="w-full px-3 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Referral Code</label>
+                <input id="reg-referral" type="text" placeholder="AWG-VIP"
+                  class="w-full px-3 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-amber-200 placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Email Address</label>
+              <input id="reg-email" type="email" required placeholder="sophia@askwealth.net"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-emerald-200/85 mb-1">Create Password</label>
+              <div class="relative">
+                <input id="reg-password" type="password" required minlength="4" placeholder="At least 4 characters"
+                  class="w-full px-3.5 pr-10 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white placeholder-emerald-200/40 focus:outline-none focus:border-amber-400" />
+                <button type="button" onclick="togglePasswordVisibility('reg-password', 'reg-eye-icon')" class="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-200/70 hover:text-amber-300">
+                  <i id="reg-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2 text-[10px] text-emerald-200/75 cursor-pointer pt-0.5">
+              <input id="reg-terms" type="checkbox" checked required class="mt-0.5 rounded accent-amber-400" />
+              <span>I agree to the AskWealth Generation ecosystem terms &amp; local PWA vault storage.</span>
+            </label>
+
+            <button type="submit" class="w-full py-3 rounded-2xl emerald-btn text-xs uppercase tracking-wider flex items-center justify-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Register &amp; Enter Ecosystem</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <p class="relative z-10 text-center text-[10px] text-emerald-200/55">
+        &copy; 2026 AskWealth Generation (askwealth.net) &bull; Offline PWA Ready
+      </p>
+    </div>
+
+    <!-- NATIVE-STYLE PUSH NOTIFICATION TOAST BANNER -->
+    <div id="push-toast" onclick="hidePushToast()" class="absolute top-3 left-3 right-3 z-50 glass-card rounded-2xl p-3 border border-amber-400/50 cursor-pointer flex items-start gap-3">
+      <div class="w-9 h-9 rounded-xl gold-btn flex items-center justify-center shrink-0">
+        <i data-lucide="sparkles" class="w-5 h-5 text-obsidian"></i>
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <p id="toast-title" class="text-xs font-bold text-amber-300 truncate">AskWealth Generation Alert</p>
+          <span class="text-[10px] text-emerald-300/80 shrink-0">NOW</span>
+        </div>
+        <p id="toast-body" class="text-[11px] text-emerald-100/90 leading-snug mt-0.5 line-clamp-2">Notification message</p>
+      </div>
+    </div>
+
+    <!-- ==============================================================
+         TOP APP BAR (BRANDING, FULLSCREEN, OFFLINE TOGGLE & ALERTS)
+         ============================================================== -->
+    <header class="relative z-30 px-4 pt-3 pb-2.5 bg-obsidian/85 backdrop-blur-xl border-b border-amber-500/20 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl gold-btn flex items-center justify-center font-luxury font-extrabold text-sm shrink-0">
+          AWG
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-luxury text-sm font-bold tracking-wide gold-text truncate">AskWealth</h1>
+            <span id="header-user-badge" class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-semibold uppercase shrink-0">ADMIN</span>
+          </div>
+          <p class="text-[10px] text-emerald-200/70 truncate">AskWealth Generation &bull; Wealth &amp; AI</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Offline Mode Toggle Pill -->
+        <button id="offline-toggle-btn" type="button" onclick="toggleOfflineMode()" title="Simulate Offline / Online Mode"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] font-semibold border transition-all bg-emerald-500/15 border-emerald-400/30 text-emerald-300">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="status-label">Online</span>
+        </button>
+
+        <!-- Fullscreen Toggle Button -->
+        <button type="button" onclick="toggleFullScreen()" title="Toggle Fullscreen" class="p-2 rounded-xl glass-card text-emerald-200 hover:text-amber-300 transition">
+          <i id="header-fs-icon" data-lucide="maximize" class="w-3.5 h-3.5"></i>
+        </button>
+
+        <!-- Push Notification Center Button -->
+        <button type="button" onclick="openModal('notifications-modal')" title="Notifications" class="relative p-2 rounded-xl glass-card text-amber-300 hover:bg-white/10 transition">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="notif-badge" class="hidden -top-1 -right-1 absolute w-4 h-4 rounded-full bg-amber-400 text-obsidian text-[10px] font-extrabold items-center justify-center">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Offline Queue Banner (Shown when Offline Mode is Active) -->
+    <div id="offline-banner" class="hidden z-20 px-4 py-1.5 bg-amber-500/15 border-b border-amber-400/30 flex items-center justify-between text-[11px] text-amber-200 shrink-0">
+      <span class="flex items-center gap-1.5">
+        <i data-lucide="wifi-off" class="w-3.5 h-3.5 text-amber-300"></i>
+        Offline Vault Active &bull; <strong id="queued-sync-count">0 Queued</strong>
+      </span>
+      <button type="button" onclick="syncOfflineQueue(true)" class="underline font-semibold text-amber-300">Sync Now</button>
+    </div>
+
+    <!-- ==============================================================
+         MAIN SCROLLABLE VIEWPORT (5 CORE ECOSYSTEM TABS)
+         ============================================================== -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24 space-y-4">
+
+      <!-- ==============================================================
+           TAB 1: DASHBOARD (EXECUTIVE OVERVIEW & MULTI-STREAM YIELD)
+           ============================================================== -->
+      <section id="tab-dashboard" class="tab-view active space-y-4">
+        <!-- Net Portfolio Hero Card -->
+        <div class="glass-card rounded-3xl p-5 relative overflow-hidden border border-amber-400/35">
+          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-amber-400/10 blur-2xl pointer-events-none"></div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-emerald-200/80 flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-300"></i>
+              AskWealth Generation Net Portfolio
+            </span>
+            <span id="dash-pnl-badge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">
+              +$0.00 (0.00%)
+            </span>
+          </div>
+
+          <div class="mt-2 flex items-baseline gap-2">
+            <h2 id="dash-total-balance" class="text-3xl font-extrabold tracking-tight text-white">$0.00</h2>
+            <span class="text-xs font-semibold text-amber-300">USD</span>
+          </div>
+
+          <div class="mt-1.5 flex items-center gap-3 text-[11px] text-emerald-100/75">
+            <span>Gold Vault: <strong id="dash-gold-grams" class="text-amber-300">0.00g</strong> XAU</span>
+            <span>&bull;</span>
+            <span>Floating Forex: <strong id="dash-floating-pnl" class="text-emerald-300">+$0.00</strong></span>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-3 gap-2.5 mt-4">
+            <button type="button" onclick="openModal('deposit-modal')" class="emerald-btn py-2.5 px-2 rounded-2xl text-xs flex flex-col items-center justify-center gap-1">
+              <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+              <span>Deposit</span>
+            </button>
+            <button type="button" onclick="switchTab('wallet'); setTimeout(() => openModal('withdraw-modal'), 120)" class="glass-card py-2.5 px-2 rounded-2xl text-xs font-semibold text-white flex flex-col items-center justify-center gap-1 hover:border-amber-400/50">
+              <i data-lucide="arrow-up-right" class="w-4 h-4 text-amber-300"></i>
+              <span>Withdraw</span>
+            </button>
+            <button type="button" onclick="openModal('spin-modal')" class="gold-btn py-2.5 px-2 rounded-2xl text-xs flex flex-col items-center justify-center gap-1">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Gold Spin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-Time Earnings Sparkline & Stream Breakdown -->
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Real-Time Revenue Stream</h3>
+              <p class="text-[11px] text-emerald-200/70">7-Day Multi-Engine Yield Performance</p>
+            </div>
+            <span id="dash-stream-total" class="text-xs font-bold text-emerald-300">$0.00</span>
+          </div>
+
+          <!-- Sparkline SVG Container -->
+          <div class="w-full h-24 my-2 relative">
+            <svg id="sparkline-svg" viewBox="0 0 320 80" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.45" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+                </linearGradient>
+                <linearGradient id="goldLine" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="60%" stop-color="#d4af37" />
+                  <stop offset="100%" stop-color="#fde68a" />
+                </linearGradient>
+              </defs>
+              <path id="spark-area" d="" fill="url(#sparkFill)" />
+              <path id="spark-line" d="" fill="none" stroke="url(#goldLine)" stroke-width="2.6" stroke-linecap="round" />
+              <circle id="spark-dot" cx="315" cy="70" r="4" fill="#fde68a" stroke="#041511" stroke-width="2" />
+            </svg>
+          </div>
+
+          <!-- 4 Income Pillars Grid -->
+          <div class="grid grid-cols-2 gap-2.5 mt-2">
+            <div class="p-2.5 rounded-2xl bg-black/30 border border-emerald-500/20">
+              <div class="flex items-center justify-between text-[11px] text-emerald-200/75">
+                <span>AI Affiliate</span>
+                <i data-lucide="bot" class="w-3.5 h-3.5 text-emerald-400"></i>
+              </div>
+              <p id="stat-affiliate" class="text-sm font-bold text-white mt-1">$0.00</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/30 border border-amber-400/20">
+              <div class="flex items-center justify-between text-[11px] text-emerald-200/75">
+                <span>Forex PnL</span>
+                <i data-lucide="candlestick-chart" class="w-3.5 h-3.5 text-amber-300"></i>
+              </div>
+              <p id="stat-forex" class="text-sm font-bold text-emerald-300 mt-1">$0.00</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/30 border border-emerald-500/20">
+              <div class="flex items-center justify-between text-[11px] text-emerald-200/75">
+                <span>Marketplace</span>
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-emerald-400"></i>
+              </div>
+              <p id="stat-ecommerce" class="text-sm font-bold text-white mt-1">$0.00</p>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-black/30 border border-amber-400/20">
+              <div class="flex items-center justify-between text-[11px] text-emerald-200/75">
+                <span>Gold Rewards</span>
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300"></i>
+              </div>
+              <p id="stat-rewards" class="text-sm font-bold text-amber-300 mt-1">$0.00</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Activity Feed -->
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">Live Ecosystem Activity</h3>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="exportStatement('csv')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-emerald-200 hover:text-amber-300 transition">CSV</button>
+              <button type="button" onclick="exportStatement('json')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-emerald-200 hover:text-amber-300 transition">JSON</button>
+            </div>
+          </div>
+          <div id="dashboard-activity-list" class="space-y-2.5">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           TAB 2: WALLET (MULTI-ASSET VAULT, EARNINGS LEDGER & WITHDRAWALS)
+           ============================================================== -->
+      <section id="tab-wallet" class="tab-view space-y-4">
+        <!-- Multi-Asset Wallet Card -->
+        <div class="glass-card rounded-3xl p-5 border border-amber-400/35">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-emerald-200/80 font-medium">Available Liquid USD</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 font-semibold">Instant Payout Ready</span>
+          </div>
+          <h2 id="wallet-available-usd" class="text-3xl font-extrabold text-white mt-1">$0.00</h2>
+
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-center">
+            <div>
+              <p class="text-[10px] text-emerald-200/70">Gold Vault (XAU)</p>
+              <p id="wallet-gold-usd" class="text-xs font-bold text-amber-300 mt-0.5">$0.00</p>
+            </div>
+            <div class="border-x border-white/10">
+              <p class="text-[10px] text-emerald-200/70">Pending Comm.</p>
+              <p id="wallet-pending" class="text-xs font-bold text-emerald-300 mt-0.5">$0.00</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-emerald-200/70">Locked Margin</p>
+              <p id="wallet-margin" class="text-xs font-bold text-white mt-0.5">$0.00</p>
+            </div>
+          </div>
+
+          <!-- 24K Gold Vault Instant Converter (USD <-> XAU) -->
+          <div class="mt-4 p-3 rounded-2xl bg-black/35 border border-amber-400/20 space-y-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-semibold text-amber-300 flex items-center gap-1">
+                <i data-lucide="coins" class="w-3.5 h-3.5"></i> 24K Gold Vault (<span id="gold-grams-badge">0.0000 oz</span>)
+              </span>
+              <span id="gold-rate-label" class="text-[10px] text-emerald-200/75">$75.56/g</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="gold-convert-usd" type="number" min="1" step="any" placeholder="USD amount (e.g. 100)"
+                class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:outline-none focus:border-amber-400" />
+              <button type="button" onclick="convertUsdToGold()" class="px-3 py-2 rounded-xl gold-btn text-[11px] shrink-0">Buy Gold</button>
+              <button type="button" onclick="sellAllGoldToUsd()" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-emerald-200 text-[11px] font-semibold shrink-0">Sell All</button>
+            </div>
+            <p id="gold-convert-msg" class="hidden text-[10px] text-rose-300"></p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mt-4">
+            <button type="button" onclick="openModal('deposit-modal')" class="emerald-btn py-2.5 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Add Funds
+            </button>
+            <button type="button" onclick="openModal('withdraw-modal')" class="gold-btn py-2.5 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-4 h-4"></i> Withdraw Funds
+            </button>
+          </div>
+        </div>
+
+        <!-- Filterable Earnings & Transactions Ledger -->
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-3 gap-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Earnings &amp; Payout Ledger</h3>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="exportStatement('csv')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-emerald-200 hover:text-amber-300">CSV</button>
+              <button type="button" onclick="exportStatement('json')" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white/10 text-emerald-200 hover:text-amber-300">JSON</button>
+              <span id="ledger-count" class="text-[10px] text-emerald-200/70">0 records</span>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-2">
+            <button type="button" data-ledger-filter="ALL" onclick="filterLedger('ALL')" class="ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400 text-obsidian shrink-0">All</button>
+            <button type="button" data-ledger-filter="AI Marketing" onclick="filterLedger('AI Marketing')" class="ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-emerald-100 shrink-0">AI &amp; Rewards</button>
+            <button type="button" data-ledger-filter="Forex" onclick="filterLedger('Forex')" class="ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-emerald-100 shrink-0">Forex</button>
+            <button type="button" data-ledger-filter="E-Commerce" onclick="filterLedger('E-Commerce')" class="ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-emerald-100 shrink-0">Marketplace</button>
+            <button type="button" data-ledger-filter="Withdrawal" onclick="filterLedger('Withdrawal')" class="ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-emerald-100 shrink-0">Withdrawals</button>
+          </div>
+
+          <div id="wallet-ledger-list" class="space-y-2.5">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           TAB 3: FOREX & GOLD TERMINAL (CANDLESTICK CHART & ORDER BOOK)
+           ============================================================== -->
+      <section id="tab-forex" class="tab-view space-y-4">
+        <!-- Pair Selector & Live Quote Bar -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-pair="XAU/USD" onclick="selectForexPair('XAU/USD')" class="pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-400 text-obsidian">XAU/USD</button>
+              <button type="button" data-pair="EUR/USD" onclick="selectForexPair('EUR/USD')" class="pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-100">EUR/USD</button>
+              <button type="button" data-pair="GBP/USD" onclick="selectForexPair('GBP/USD')" class="pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-100">GBP/USD</button>
+              <button type="button" data-pair="BTC/USD" onclick="selectForexPair('BTC/USD')" class="pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-100">BTC/USD</button>
+            </div>
+            <span id="forex-change-pill" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">+0.00%</span>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <div>
+              <span id="forex-live-price" class="text-2xl font-extrabold text-white tracking-tight">2,350.40</span>
+              <span id="forex-spread" class="text-[11px] text-emerald-200/70 ml-2">Spread: 0.20</span>
+            </div>
+            <!-- Timeframe Pills -->
+            <div class="flex gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+              <button type="button" data-tf="1M" onclick="setTimeframe('1M')" class="tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500 text-obsidian">1M</button>
+              <button type="button" data-tf="5M" onclick="setTimeframe('5M')" class="tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold text-emerald-200">5M</button>
+              <button type="button" data-tf="1H" onclick="setTimeframe('1H')" class="tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold text-emerald-200">1H</button>
+              <button type="button" data-tf="1D" onclick="setTimeframe('1D')" class="tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold text-emerald-200">1D</button>
+            </div>
+          </div>
+
+          <!-- Interactive HTML5 Candlestick Canvas -->
+          <div class="relative w-full h-48 rounded-2xl bg-black/55 border border-amber-500/20 overflow-hidden">
+            <canvas id="forex-canvas" class="w-full h-full block"></canvas>
+            <div id="chart-crosshair-info" class="hidden top-2 left-2 absolute px-2 py-1 rounded-lg bg-black/80 border border-amber-400/30 text-[10px] font-mono text-amber-200 pointer-events-none"></div>
+          </div>
+
+          <!-- Order Execution Controls -->
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <div>
+              <label class="text-[10px] text-emerald-200/70 block mb-1">Lot Size</label>
+              <select id="trade-lot" onchange="updateMarginReq()" class="w-full px-2.5 py-2 rounded-xl bg-black/50 border border-white/15 text-xs font-bold text-white focus:outline-none">
+                <option value="0.05">0.05 Lot</option>
+                <option value="0.10" selected>0.10 Lot</option>
+                <option value="0.25">0.25 Lot</option>
+                <option value="0.50">0.50 Lot</option>
+                <option value="1.00">1.00 Lot</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-emerald-200/70 block mb-1">Take Profit</label>
+              <input id="trade-tp" type="number" step="any" placeholder="Optional" class="w-full px-2.5 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:outline-none" />
+            </div>
+            <div>
+              <label class="text-[10px] text-emerald-200/70 block mb-1">Stop Loss</label>
+              <input id="trade-sl" type="number" step="any" placeholder="Optional" class="w-full px-2.5 py-2 rounded-xl bg-black/50 border border-white/15 text-xs text-white focus:outline-none" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-[11px] text-emerald-200/75 px-0.5">
+            <span>Required Margin: <strong id="order-margin-req" class="text-amber-300">$50.00</strong></span>
+            <span>Leverage: <strong class="text-white">1:100</strong></span>
+          </div>
+
+          <!-- BUY / SELL Buttons -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button type="button" onclick="executeForexOrder('SELL')" class="py-3 rounded-2xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-extrabold text-xs shadow-lg active:scale-95 transition flex flex-col items-center">
+              <span>SELL / SHORT</span>
+              <span id="btn-sell-price" class="text-[10px] font-mono opacity-90">2350.20</span>
+            </button>
+            <button type="button" onclick="executeForexOrder('BUY')" class="py-3 rounded-2xl emerald-btn text-xs flex flex-col items-center">
+              <span>BUY / LONG</span>
+              <span id="btn-buy-price" class="text-[10px] font-mono opacity-90">2350.40</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Open Forex Positions -->
+        <div class="glass-card rounded-3xl p-4">
+          <div class="flex items-center justify-between mb-2.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Open Positions (<span id="open-pos-count">0</span>)</h3>
+            <span id="total-floating-badge" class="text-xs font-bold text-emerald-300">+$0.00</span>
+          </div>
+          <div id="open-positions-list" class="space-y-2.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           TAB 4: MARKETPLACE (LUXURY E-COMMERCE & CASHBACK SHOP)
+           ============================================================== -->
+      <section id="tab-shop" class="tab-view space-y-4">
+        <!-- Search & Cart Header -->
+        <div class="glass-card rounded-3xl p-3.5 flex items-center gap-2.5">
+          <div class="relative flex-1 min-w-0">
+            <i data-lucide="search" class="w-4 h-4 text-emerald-300/70 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="shop-search" oninput="renderProducts()" type="text" placeholder="Search luxury & AI goods..."
+              class="w-full pl-9 pr-3 py-2 rounded-2xl bg-black/45 border border-white/10 text-xs text-white placeholder-emerald-200/50 focus:outline-none focus:border-amber-400" />
+          </div>
+          <button type="button" onclick="openModal('cart-modal')" class="relative p-2.5 rounded-2xl gold-btn text-obsidian shrink-0">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span id="cart-badge" class=" -top-1.5 -right-1.5 absolute w-5 h-5 rounded-full bg-emerald-950 text-amber-300 border border-amber-400 text-[10px] font-extrabold flex items-center justify-center">0</span>
+          </button>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-cat="All" onclick="setShopCategory('All')" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-obsidian shrink-0">All</button>
+          <button type="button" data-cat="AI Suites" onclick="setShopCategory('AI Suites')" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-emerald-100 shrink-0">AI Suites</button>
+          <button type="button" data-cat="Digital Gold" onclick="setShopCategory('Digital Gold')" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-emerald-100 shrink-0">Digital Gold</button>
+          <button type="button" data-cat="Luxury Tech" onclick="setShopCategory('Luxury Tech')" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-emerald-100 shrink-0">Luxury Tech</button>
+          <button type="button" data-cat="Wellness" onclick="setShopCategory('Wellness')" class="shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-emerald-100 shrink-0">Wellness</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           TAB 5: AI HUB (AUTONOMOUS AGENTS, REFERRALS & PWA CONTROLS)
+           ============================================================== -->
+      <section id="tab-aihub" class="tab-view space-y-4">
+        <!-- Member Profile & Lock Control -->
+        <div class="glass-card rounded-3xl p-4 flex items-center justify-between gap-2 border border-amber-400/25">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl gold-btn flex items-center justify-center text-obsidian font-extrabold shrink-0">
+              <i data-lucide="crown" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="profile-display-name" class="text-xs font-extrabold text-white truncate">AskWealth Generation Admin</p>
+              <p id="profile-display-meta" class="text-[10px] text-emerald-200/70 truncate">@admin &bull; admin@askwealth.net</p>
+            </div>
+          </div>
+          <button type="button" onclick="logoutUser()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-rose-500/25 text-amber-300 hover:text-rose-200 text-[11px] font-bold transition flex items-center gap-1 shrink-0">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span>Lock</span>
+          </button>
+        </div>
+
+        <!-- AI Wealth Engine Banner -->
+        <div class="glass-card rounded-3xl p-5 border border-amber-400/35 relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              AWG AI CORE v4.2 ONLINE
+            </span>
+            <i data-lucide="cpu" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <h2 class="font-luxury text-lg font-bold gold-text mt-2">Autonomous Wealth &amp; Affiliate AI</h2>
+          <p class="text-xs text-emerald-100/75 mt-1 leading-relaxed">
+            Deploy specialized AI agents to optimize affiliate funnels, monitor XAU/USD liquidity, and curate high-margin marketplace drops.
+          </p>
+
+          <!-- Referral Link Box -->
+          <div class="mt-4 p-3 rounded-2xl bg-black/35 border border-amber-400/20 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] text-emerald-200/70">Active Referral Link</p>
+              <p id="aihub-ref-link" class="text-xs font-mono text-amber-300 truncate">https://askwealth.net/?ref=AWG-ADMIN</p>
+            </div>
+            <button type="button" onclick="copyReferralLink()" class="px-3 py-1.5 rounded-xl gold-btn text-xs shrink-0">Copy</button>
+          </div>
+        </div>
+
+        <!-- AI Agents Interactive Toggle List -->
+        <div class="glass-card rounded-3xl p-4 space-y-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-amber-300">Active Autonomous Agents</h3>
+          <div id="ai-agents-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- PWA & Offline Cache Diagnostics -->
+        <div class="glass-card rounded-3xl p-4 space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">PWA Offline Storage &amp; Sync</h3>
+          <p class="text-[11px] text-emerald-200/75">All balances, open Forex positions, cart items, and ledgers are cached locally in storage for uninterrupted offline operation.</p>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="syncOfflineQueue(true)" class="flex-1 py-2.5 rounded-xl emerald-btn text-xs">Force Cloud Sync</button>
+            <button type="button" onclick="resetAppDemo()" class="px-3 py-2.5 rounded-xl bg-white/10 text-rose-300 text-xs font-semibold">Reset Vault</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==============================================================
+         BOTTOM GLASSMORPHIC NAVIGATION BAR (5 TABS)
+         ============================================================== -->
+    <nav class="relative z-30 bg-obsidian/90 backdrop-blur-xl border-t border-amber-500/25 px-2 py-2 flex items-center justify-around shrink-0">
+      <button type="button" data-nav="dashboard" onclick="switchTab('dashboard')" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 text-amber-300 transition">
+        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Home</span>
+      </button>
+      <button type="button" data-nav="wallet" onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 text-emerald-200/60 hover:text-white transition">
+        <i data-lucide="wallet" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Wallet</span>
+      </button>
+      <button type="button" data-nav="forex" onclick="switchTab('forex')" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 text-emerald-200/60 hover:text-white transition">
+        <i data-lucide="candlestick-chart" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Forex</span>
+      </button>
+      <button type="button" data-nav="shop" onclick="switchTab('shop')" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 text-emerald-200/60 hover:text-white transition">
+        <i data-lucide="store" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">Shop</span>
+      </button>
+      <button type="button" data-nav="aihub" onclick="switchTab('aihub')" class="nav-btn flex flex-col items-center gap-1 py-1 px-2 text-emerald-200/60 hover:text-white transition">
+        <i data-lucide="bot" class="w-5 h-5"></i>
+        <span class="text-[10px] font-semibold">AI Hub</span>
+      </button>
+    </nav>
+
+    <!-- ==============================================================
+         MODALS & DRAWERS (WITHDRAW, DEPOSIT, SPIN, CART, NOTIFICATIONS)
+         ============================================================== -->
+
+    <!-- 1. WITHDRAWAL MODAL -->
+    <div id="withdraw-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end justify-center p-3">
+      <div class="glass-card w-full rounded-3xl p-5 border border-amber-400/40 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-luxury text-base font-bold gold-text">Instant Wealth Withdrawal</h3>
+          <button type="button" onclick="closeModal('withdraw-modal')" class="p-1.5 rounded-xl bg-white/10 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-black/40 border border-white/10 flex justify-between items-center text-xs">
+          <span class="text-emerald-200/75">Available Liquid USD:</span>
+          <strong id="modal-avail-bal" class="text-emerald-300 font-extrabold">$0.00</strong>
+        </div>
+
+        <div>
+          <label class="text-[11px] text-emerald-200/80 block mb-1">Payout Method</label>
+          <select id="withdraw-method" class="w-full px-3 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-white focus:outline-none">
+            <option value="USDT (TRC20 Instant)">USDT (TRC20 Instant)</option>
+            <option value="Bank Wire / SWIFT">Global Bank Wire / SWIFT</option>
+            <option value="GCash / Maya E-Wallet">GCash / Maya E-Wallet</option>
+            <option value="Visa / Mastercard VIP">Visa / Mastercard VIP</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="text-[11px] text-emerald-200/80 block mb-1">Destination Account / Wallet Address</label>
+          <input id="withdraw-address" type="text" placeholder="Enter TRC20 address, IBAN, or e-wallet ID"
+            class="w-full px-3 py-2.5 rounded-2xl bg-black/50 border border-white/15 text-xs text-amber-200 focus:outline-none" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <span class="text-emerald-200/80">Amount (USD)</span>
+            <button type="button" onclick="setMaxWithdraw()" class="text-amber-300 font-semibold">Max Available</button>
+          </div>
+          <input id="withdraw-amount" type="number" min="10" step="any" placeholder="Enter amount e.g. 100"
+            class="w-full px-3 py-3 rounded-2xl bg-black/50 border border-amber-400/30 text-base font-bold text-white focus:outline-none" />
+          <p id="withdraw-error" class="hidden text-[11px] text-rose-400 mt-1"></p>
+        </div>
+
+        <button type="button" onclick="submitWithdrawal()" class="w-full py-3.5 rounded-2xl gold-btn text-sm">Confirm &amp; Dispatch Payout</button>
+      </div>
+    </div>
+
+    <!-- 2. DEPOSIT MODAL -->
+    <div id="deposit-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end justify-center p-3">
+      <div class="glass-card w-full rounded-3xl p-5 border border-emerald-400/40 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-luxury text-base font-bold text-emerald-300">Instant Capital Deposit</h3>
+          <button type="button" onclick="closeModal('deposit-modal')" class="p-1.5 rounded-xl bg-white/10 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="document.getElementById('deposit-amount').value=100" class="py-2 rounded-xl glass-card text-xs font-bold text-amber-300">+$100</button>
+          <button type="button" onclick="document.getElementById('deposit-amount').value=500" class="py-2 rounded-xl glass-card text-xs font-bold text-amber-300">+$500</button>
+          <button type="button" onclick="document.getElementById('deposit-amount').value=1000" class="py-2 rounded-xl glass-card text-xs font-bold text-amber-300">+$1,000</button>
+        </div>
+        <div>
+          <label class="text-[11px] text-emerald-200/80 block mb-1">Deposit Rail</label>
+          <select id="deposit-method" class="w-full px-3 py-2.5 rounded-2xl bg-black/50 border border-emerald-400/30 text-xs text-white focus:outline-none">
+            <option value="USDT (TRC-20 / ERC-20)">Crypto — USDT (TRC-20 / ERC-20)</option>
+            <option value="Bank Wire / SWIFT">Global Bank Wire / SWIFT</option>
+            <option value="GCash / Maya E-Wallet">GCash / Maya E-Wallet</option>
+            <option value="Visa / Mastercard VIP">Visa / Mastercard VIP</option>
+          </select>
+        </div>
+        <input id="deposit-amount" type="number" min="1" step="any" placeholder="Enter deposit amount (USD)" class="w-full px-3 py-3 rounded-2xl bg-black/50 border border-emerald-400/30 text-base font-bold text-white focus:outline-none" />
+        <p id="deposit-error" class="hidden text-[11px] text-rose-400"></p>
+        <button type="button" onclick="submitDeposit()" class="w-full py-3.5 rounded-2xl emerald-btn text-sm">Credit AskWealth Wallet Now</button>
+      </div>
+    </div>
+
+    <!-- 3. SPIN & WIN GOLDEN REWARDS MODAL -->
+    <div id="spin-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+      <div class="glass-card w-full rounded-3xl p-5 border border-amber-400/45 text-center space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Loyalty Spin Reward</span>
+          <button type="button" onclick="closeModal('spin-modal')" class="p-1.5 rounded-xl bg-white/10 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <h3 class="font-luxury text-xl font-bold gold-text">Golden Wealth Wheel</h3>
+
+        <div class="relative w-48 h-48 mx-auto my-2 flex items-center justify-center">
+          <!-- Pointer -->
+          <div class="absolute -top-2 z-20 w-0 h-0 border-l-[10px] border-l-transparent border-r-[10px] border-r-transparent border-t-[16px] border-t-amber-300 drop-shadow"></div>
+          <!-- Wheel SVG -->
+          <svg id="wheel-spinner" viewBox="0 0 200 200" class="w-full h-full rounded-full border-4 border-amber-400 shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+            <g transform="translate(100,100)">
+              <path d="M0,0 L0,-100 A100,100 0 0,1 86.6,-50 Z" fill="#064e3b" />
+              <path d="M0,0 L86.6,-50 A100,100 0 0,1 86.6,50 Z" fill="#b45309" />
+              <path d="M0,0 L86.6,50 A100,100 0 0,1 0,100 Z" fill="#047857" />
+              <path d="M0,0 L0,100 A100,100 0 0,1 -86.6,50 Z" fill="#92400e" />
+              <path d="M0,0 L-86.6,50 A100,100 0 0,1 -86.6,-50 Z" fill="#065f46" />
+              <path d="M0,0 L-86.6,-50 A100,100 0 0,1 0,-100 Z" fill="#d97706" />
+              <text x="28" y="-48" fill="#fde68a" font-size="12" font-weight="bold" transform="rotate(30 28,-48)">$25</text>
+              <text x="52" y="4" fill="#fff" font-size="12" font-weight="bold">$100</text>
+              <text x="25" y="55" fill="#fde68a" font-size="12" font-weight="bold">$50</text>
+              <text x="-45" y="55" fill="#fff" font-size="11" font-weight="bold">0.5g Gold</text>
+              <text x="-68" y="4" fill="#fde68a" font-size="12" font-weight="bold">$15</text>
+              <text x="-45" y="-45" fill="#fff" font-size="12" font-weight="bold">$250</text>
+            </g>
+          </svg>
+          <div class="absolute w-10 h-10 rounded-full gold-btn flex items-center justify-center text-xs font-extrabold shadow-lg">AWG</div>
+        </div>
+
+        <p id="spin-result-text" class="text-xs text-emerald-200/80">Loyalty Points Available: <strong id="spin-points-count" class="text-amber-300">0 pts</strong> (100 pts = 1 Spin)</p>
+        <button id="spin-action-btn" type="button" onclick="spinGoldenWheel()" class="w-full py-3 rounded-2xl gold-btn text-sm">Spin &amp; Win Now</button>
+      </div>
+    </div>
+
+    <!-- 4. E-COMMERCE CART & CHECKOUT MODAL -->
+    <div id="cart-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end justify-center p-3">
+      <div class="glass-card w-full rounded-3xl p-5 border border-amber-400/40 max-h-[82%] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <h3 class="font-luxury text-base font-bold gold-text">AWG Luxury Cart</h3>
+          <button type="button" onclick="closeModal('cart-modal')" class="p-1.5 rounded-xl bg-white/10 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+
+        <div id="cart-items-list" class="flex-1 overflow-y-auto no-scrollbar py-3 space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="pt-3 border-t border-white/10 space-y-2">
+          <div class="flex justify-between text-xs text-emerald-200/80">
+            <span>Instant Affiliate Cashback:</span>
+            <span id="cart-cashback" class="text-emerald-300 font-bold">+$0.00</span>
+          </div>
+          <div class="flex justify-between text-sm font-extrabold text-white">
+            <span>Total Payable (Wallet USD):</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+          <p id="cart-error" class="hidden text-[11px] text-rose-400"></p>
+          <button type="button" onclick="checkoutCart()" class="w-full py-3.5 rounded-2xl gold-btn text-sm mt-2">Pay with AWG Wallet &amp; Earn Cashback</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. PUSH NOTIFICATIONS DRAWER MODAL -->
+    <div id="notifications-modal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-md flex items-end justify-center p-3">
+      <div class="glass-card w-full rounded-3xl p-5 border border-amber-400/40 max-h-[78%] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div class="flex items-center gap-2">
+            <i data-lucide="bell-ring" class="w-4 h-4 text-amber-300"></i>
+            <h3 class="font-luxury text-sm font-bold text-white">Push Notification Center</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="clearNotifications()" class="text-[11px] text-amber-300 font-semibold">Mark Read</button>
+            <button type="button" onclick="closeModal('notifications-modal')" class="p-1.5 rounded-xl bg-white/10 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div id="notifications-list" class="flex-1 overflow-y-auto no-scrollbar py-3 space-y-2.5">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==============================================================
+       JAVASCRIPT APPLICATION ENGINE (OFFLINE STORAGE, FOREX, WALLET)
+       ============================================================== -->
+  <script>
+    // ----------------------------------------------------------------
+    // 1. PRODUCTION STATE, AUTHENTICATION & LOCALSTORAGE PERSISTENCE
+    // ----------------------------------------------------------------
+    const STORAGE_KEY = 'AWG_GEN_PWA_STATE_V1';
+    const USERS_STORAGE_KEY = 'AWG_GEN_PWA_USERS_V1';
+    const SESSION_STORAGE_KEY = 'AWG_GEN_PWA_SESSION_V1';
+
+    const DEFAULT_USERS = [
+      {
+        username: 'admin',
+        password: '123456',
+        fullName: 'AskWealth Generation Admin',
+        email: 'admin@askwealth.net',
+        referralCode: 'AWG-ADMIN'
+      }
+    ];
+
+    // Clean $0.00 production initial state with zero synthetic/demo records
+    const DEFAULT_STATE = {
+      availableUsd: 0.00,
+      goldGrams: 0.00,
+      goldPricePerGram: 75.56,
+      pendingCommissions: 0.00,
+      loyaltyPoints: 0,
+      earningsBreakdown: {
+        affiliate: 0.00,
+        forex: 0.00,
+        ecommerce: 0.00,
+        rewards: 0.00
+      },
+      sparkline: [0, 0, 0, 0, 0, 0, 0],
+      offlineSimulated: false,
+      queuedSyncCount: 0,
+      cart: [],
+      openPositions: [],
+      transactions: [],
+      notifications: [],
+      aiAgents: [
+        { id: 'ag1', name: 'Alpha Funnel Closer AI', role: 'Automated Affiliate Conversion', yield: '0.00% / Ready', active: false },
+        { id: 'ag2', name: 'XAU/USD Scalper Sentinel', role: 'Gold Volatility Liquidity Bot', yield: '0.00% / Ready', active: false },
+        { id: 'ag3', name: 'E-Com Trend Arbitrage AI', role: 'Marketplace Product Ranker', yield: '0.00% / Ready', active: false },
+        { id: 'ag4', name: 'VIP Retention Concierge', role: '24/7 Multi-Lingual Support', yield: 'Standby', active: false }
+      ]
+    };
+
+    function sanitizeState(rawObj) {
+      const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!rawObj || typeof rawObj !== 'object') return base;
+      const eb = rawObj.earningsBreakdown && typeof rawObj.earningsBreakdown === 'object' ? rawObj.earningsBreakdown : {};
+      return {
+        availableUsd: Number.isFinite(Number(rawObj.availableUsd)) ? Number(rawObj.availableUsd) : 0,
+        goldGrams: Number.isFinite(Number(rawObj.goldGrams)) ? Math.max(0, Number(rawObj.goldGrams)) : 0,
+        goldPricePerGram: Number.isFinite(Number(rawObj.goldPricePerGram)) && Number(rawObj.goldPricePerGram) > 0 ? Number(rawObj.goldPricePerGram) : 75.56,
+        pendingCommissions: Number.isFinite(Number(rawObj.pendingCommissions)) ? Math.max(0, Number(rawObj.pendingCommissions)) : 0,
+        loyaltyPoints: Number.isFinite(Number(rawObj.loyaltyPoints)) ? Math.max(0, Math.floor(Number(rawObj.loyaltyPoints))) : 0,
+        earningsBreakdown: {
+          affiliate: Number.isFinite(Number(eb.affiliate)) ? Number(eb.affiliate) : 0,
+          forex: Number.isFinite(Number(eb.forex)) ? Number(eb.forex) : 0,
+          ecommerce: Number.isFinite(Number(eb.ecommerce)) ? Number(eb.ecommerce) : 0,
+          rewards: Number.isFinite(Number(eb.rewards)) ? Number(eb.rewards) : 0
+        },
+        sparkline: Array.isArray(rawObj.sparkline) && rawObj.sparkline.length > 0
+          ? rawObj.sparkline.map(v => Number.isFinite(Number(v)) ? Number(v) : 0)
+          : [0, 0, 0, 0, 0, 0, 0],
+        offlineSimulated: Boolean(rawObj.offlineSimulated),
+        queuedSyncCount: Number.isFinite(Number(rawObj.queuedSyncCount)) ? Math.max(0, Math.floor(Number(rawObj.queuedSyncCount))) : 0,
+        cart: Array.isArray(rawObj.cart) ? rawObj.cart.filter(i => i && typeof i.id === 'string' && Number(i.qty) > 0) : [],
+        openPositions: Array.isArray(rawObj.openPositions) ? rawObj.openPositions : [],
+        transactions: Array.isArray(rawObj.transactions) ? rawObj.transactions : [],
+        notifications: Array.isArray(rawObj.notifications) ? rawObj.notifications : [],
+        aiAgents: Array.isArray(rawObj.aiAgents) && rawObj.aiAgents.length > 0 ? rawObj.aiAgents : base.aiAgents
+      };
+    }
+
+    let appState = loadState();
+    let currentLedgerFilter = 'ALL';
+    let currentShopCategory = 'All';
+    let toastTimer = null;
+
+    // ----------------------------------------------------------------
+    // 1A. FULL-SCREEN TOGGLE & GESTURE FALLBACK
+    // ----------------------------------------------------------------
+    function isFullScreenActive() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function updateFullScreenIcon() {
+      const targetName = isFullScreenActive() ? 'minimize' : 'maximize';
+      ['header-fs-icon', 'auth-fs-icon'].forEach(id => {
+        const icon = document.getElementById(id);
+        if (icon) icon.setAttribute('data-lucide', targetName);
+      });
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function requestAppFullScreen() {
+      try {
+        const el = document.documentElement;
+        if (!isFullScreenActive()) {
+          if (el && typeof el.requestFullscreen === 'function') {
+            const p = el.requestFullscreen();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } else if (el && typeof el.webkitRequestFullscreen === 'function') {
+            el.webkitRequestFullscreen();
+          }
+        }
+      } catch (_) {
+        // Fullscreen may be restricted in sandboxed frames; fail gracefully
+      }
+    }
+
+    function toggleFullScreen() {
+      try {
+        if (!isFullScreenActive()) {
+          requestAppFullScreen();
+        } else if (typeof document.exitFullscreen === 'function') {
+          const p = document.exitFullscreen();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } else if (typeof document.webkitExitFullscreen === 'function') {
+          document.webkitExitFullscreen();
+        }
+      } catch (_) {}
+      setTimeout(updateFullScreenIcon, 120);
+    }
+
+    function setupFullScreenListeners() {
+      const unlockFullScreenOnFirstGesture = () => {
+        requestAppFullScreen();
+        window.removeEventListener('pointerdown', unlockFullScreenOnFirstGesture);
+        window.removeEventListener('click', unlockFullScreenOnFirstGesture);
+        window.removeEventListener('keydown', unlockFullScreenOnFirstGesture);
+      };
+      window.addEventListener('pointerdown', unlockFullScreenOnFirstGesture, { once: true });
+      window.addEventListener('click', unlockFullScreenOnFirstGesture, { once: true });
+      window.addEventListener('keydown', unlockFullScreenOnFirstGesture, { once: true });
+
+      document.addEventListener('fullscreenchange', updateFullScreenIcon);
+      document.addEventListener('webkitfullscreenchange', updateFullScreenIcon);
+    }
+
+    // ----------------------------------------------------------------
+    // 1B. LUXURY LOGIN & REGISTRATION ENGINE
+    // ----------------------------------------------------------------
+    function getStoredUsers() {
+      try {
+        const raw = localStorage.getItem(USERS_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      const initial = JSON.parse(JSON.stringify(DEFAULT_USERS));
+      saveStoredUsers(initial);
+      return initial;
+    }
+
+    function saveStoredUsers(users) {
+      try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+      } catch (e) {}
+    }
+
+    function switchAuthTab(mode) {
+      const loginTab = document.getElementById('auth-tab-login');
+      const regTab = document.getElementById('auth-tab-register');
+      const loginForm = document.getElementById('login-form');
+      const regForm = document.getElementById('register-form');
+      hideAuthAlert();
+
+      if (mode === 'login') {
+        if (loginTab) loginTab.className = 'py-2 rounded-xl text-xs font-bold gold-btn transition';
+        if (regTab) regTab.className = 'py-2 rounded-xl text-xs font-semibold text-emerald-200/75 hover:text-white transition';
+        if (loginForm) loginForm.classList.remove('hidden');
+        if (regForm) regForm.classList.add('hidden');
+      } else {
+        if (regTab) regTab.className = 'py-2 rounded-xl text-xs font-bold gold-btn transition';
+        if (loginTab) loginTab.className = 'py-2 rounded-xl text-xs font-semibold text-emerald-200/75 hover:text-white transition';
+        if (regForm) regForm.classList.remove('hidden');
+        if (loginForm) loginForm.classList.add('hidden');
+      }
+    }
+
+    function showAuthAlert(msg, isError = true) {
+      const box = document.getElementById('auth-alert');
+      if (!box) return;
+      box.textContent = msg;
+      box.className = isError
+        ? 'mb-3 px-3 py-2 rounded-xl text-[11px] font-medium border bg-rose-500/20 border-rose-400/40 text-rose-200'
+        : 'mb-3 px-3 py-2 rounded-xl text-[11px] font-medium border bg-emerald-500/20 border-emerald-400/40 text-emerald-200';
+      box.classList.remove('hidden');
+    }
+
+    function hideAuthAlert() {
+      const box = document.getElementById('auth-alert');
+      if (box) box.classList.add('hidden');
+    }
+
+    function fillDefaultAdmin() {
+      const u = document.getElementById('login-username');
+      const p = document.getElementById('login-password');
+      if (u) u.value = 'admin';
+      if (p) p.value = '123456';
+      hideAuthAlert();
+    }
+
+    function togglePasswordVisibility(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (icon) icon.setAttribute('data-lucide', 'eye-off');
+      } else {
+        input.type = 'password';
+        if (icon) icon.setAttribute('data-lucide', 'eye');
+      }
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function applyAuthenticatedUserUI(user) {
+      if (!user) return;
+      const badge = document.getElementById('header-user-badge');
+      const nameEl = document.getElementById('profile-display-name');
+      const metaEl = document.getElementById('profile-display-meta');
+      const refEl = document.getElementById('aihub-ref-link');
+      if (badge) badge.textContent = String(user.username || 'ADMIN').toUpperCase();
+      if (nameEl) nameEl.textContent = user.fullName || user.username;
+      if (metaEl) metaEl.textContent = `@${user.username} • ${user.email || 'admin@askwealth.net'}`;
+      if (refEl) {
+        const code = String(user.referralCode || user.username || 'AWG').toUpperCase();
+        refEl.textContent = `https://askwealth.net/?ref=${encodeURIComponent(code)}`;
+      }
+    }
+
+    function completeAuthEntry(user, welcomeTitle, welcomeBody) {
+      const rememberEl = document.getElementById('login-remember');
+      const shouldPersist = rememberEl ? Boolean(rememberEl.checked) : true;
+      try {
+        if (shouldPersist) {
+          localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
+        } else {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        }
+      } catch (e) {}
+
+      applyAuthenticatedUserUI(user);
+      const authScreen = document.getElementById('auth-screen');
+      if (authScreen) authScreen.classList.add('hidden');
+      requestAppFullScreen();
+      switchTab('dashboard');
+      renderAllFinancials();
+
+      if (welcomeTitle && welcomeBody) {
+        pushNotification(welcomeTitle, welcomeBody);
+      }
+    }
+
+    function handleLoginSubmit(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      requestAppFullScreen();
+
+      const uInput = document.getElementById('login-username');
+      const pInput = document.getElementById('login-password');
+      const identifier = (uInput ? uInput.value : '').trim().toLowerCase();
+      const password = pInput ? pInput.value : '';
+
+      const users = getStoredUsers();
+      const matched = users.find(u =>
+        (u.username.toLowerCase() === identifier || (u.email && u.email.toLowerCase() === identifier)) &&
+        u.password === password
+      );
+
+      if (!matched) {
+        showAuthAlert('Invalid credentials. Use default username: admin & password: 123456, or create an account.');
+        return;
+      }
+
+      hideAuthAlert();
+      completeAuthEntry(
+        matched,
+        `Welcome Back, ${matched.fullName}`,
+        'AskWealth Generation vault unlocked.'
+      );
+    }
+
+    function handleRegisterSubmit(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      requestAppFullScreen();
+
+      const fullName = (document.getElementById('reg-fullname')?.value || '').trim();
+      const username = (document.getElementById('reg-username')?.value || '').trim();
+      const email = (document.getElementById('reg-email')?.value || '').trim();
+      const password = document.getElementById('reg-password')?.value || '';
+      const referralCode = (document.getElementById('reg-referral')?.value || '').trim() || 'AWG-MEMBER';
+      const termsChecked = document.getElementById('reg-terms')?.checked ?? true;
+
+      if (!termsChecked) {
+        showAuthAlert('Please accept the AskWealth Generation terms to continue.');
+        return;
+      }
+
+      if (!fullName || !username || !email || password.length < 4) {
+        showAuthAlert('Please fill all required fields (password must be at least 4 characters).');
+        return;
+      }
+
+      const users = getStoredUsers();
+      if (users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+        showAuthAlert('That username is already registered. Choose another or sign in.');
+        return;
+      }
+
+      const newUser = { username, password, fullName, email, referralCode };
+      users.push(newUser);
+      saveStoredUsers(users);
+      saveState(true);
+
+      hideAuthAlert();
+      completeAuthEntry(
+        newUser,
+        'Account Created',
+        `Welcome to AskWealth Generation, ${fullName}. Your vault is initialized at $0.00.`
+      );
+    }
+
+    function logoutUser() {
+      try {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      } catch (e) {}
+      const authScreen = document.getElementById('auth-screen');
+      if (authScreen) authScreen.classList.remove('hidden');
+      switchAuthTab('login');
+      fillDefaultAdmin();
+      pushNotification('Vault Locked', 'Signed out securely. Enter credentials to unlock.');
+    }
+
+    function checkExistingSession() {
+      const authScreen = document.getElementById('auth-screen');
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        if (raw) {
+          const user = JSON.parse(raw);
+          if (user && user.username) {
+            applyAuthenticatedUserUI(user);
+            if (authScreen) authScreen.classList.add('hidden');
+            return;
+          }
+        }
+      } catch (e) {}
+      if (authScreen) authScreen.classList.remove('hidden');
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return sanitizeState(JSON.parse(saved));
+        }
+      } catch (e) {
+        console.warn('Offline storage fallback active', e);
+      }
+      return sanitizeState(DEFAULT_STATE);
+    }
+
+    function saveState(isOfflineAction = false) {
+      try {
+        if (isOfflineAction && isAppOffline()) {
+          appState.queuedSyncCount = (appState.queuedSyncCount || 0) + 1;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save state locally', e);
+      }
+      updateOfflineUI();
+    }
+
+    function isAppOffline() {
+      return Boolean(appState.offlineSimulated) || (typeof navigator !== 'undefined' && navigator.onLine === false);
+    }
+
+    // ----------------------------------------------------------------
+    // 2. CATALOG DATA (E-COMMERCE MARKETPLACE)
+    // ----------------------------------------------------------------
+    const PRODUCTS = [
+      { id: 'P1', name: 'AWG 20-Agent AI Enterprise License', category: 'AI Suites', price: 299.00, commRate: 15, rating: 4.9, tag: 'Best Seller', icon: 'bot' },
+      { id: 'P2', name: '24K Sovereign Gold Bullion Vault (5g)', category: 'Digital Gold', price: 385.00, commRate: 8, rating: 5.0, tag: '24K Pure', icon: 'coins' },
+      { id: 'P3', name: 'AWG Obsidian Titanium Hardware Key', category: 'Luxury Tech', price: 149.00, commRate: 12, rating: 4.8, tag: 'Vault Sec', icon: 'key-round' },
+      { id: 'P4', name: 'Quantum Forex & Gold Signal Pro', category: 'AI Suites', price: 199.00, commRate: 18, rating: 4.9, tag: 'High Yield', icon: 'activity' },
+      { id: 'P5', name: 'Emerald Chronos Smart Wealth Ring', category: 'Luxury Tech', price: 249.00, commRate: 10, rating: 4.7, tag: 'Limited', icon: 'watch' },
+      { id: 'P6', name: 'Executive Longevity & Nootropic Elixir', category: 'Wellness', price: 89.00, commRate: 14, rating: 4.8, tag: 'VIP Care', icon: 'sparkles' }
+    ];
+
+    // ----------------------------------------------------------------
+    // 3. NAVIGATION & MODAL CONTROLLERS
+    // ----------------------------------------------------------------
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tabId) {
+          btn.classList.add('text-amber-300');
+          btn.classList.remove('text-emerald-200/60');
+        } else {
+          btn.classList.remove('text-amber-300');
+          btn.classList.add('text-emerald-200/60');
+        }
+      });
+
+      const scrollEl = document.getElementById('main-scroll');
+      if (scrollEl) scrollEl.scrollTop = 0;
+
+      if (tabId === 'forex') {
+        requestAnimationFrame(() => {
+          resizeForexCanvas();
+          drawForexChart();
+        });
+      } else if (tabId === 'dashboard') {
+        renderSparkline();
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      if (id === 'withdraw-modal') {
+        const availEl = document.getElementById('modal-avail-bal');
+        const errEl = document.getElementById('withdraw-error');
+        if (availEl) availEl.textContent = formatUSD(appState.availableUsd);
+        if (errEl) errEl.classList.add('hidden');
+      }
+      if (id === 'deposit-modal') {
+        const dErr = document.getElementById('deposit-error');
+        if (dErr) dErr.classList.add('hidden');
+      }
+      if (id === 'spin-modal') {
+        updateSpinWheelUI();
+      }
+      if (id === 'cart-modal') renderCartModal();
+      if (id === 'notifications-modal') renderNotificationsModal();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    // ----------------------------------------------------------------
+    // 4. OFFLINE MODE & PUSH NOTIFICATIONS ENGINE
+    // ----------------------------------------------------------------
+    function toggleOfflineMode() {
+      appState.offlineSimulated = !appState.offlineSimulated;
+      if (!appState.offlineSimulated && appState.queuedSyncCount > 0) {
+        syncOfflineQueue(false);
+      } else {
+        saveState(false);
+      }
+      pushNotification(
+        appState.offlineSimulated ? 'Offline Cache Mode Enabled' : 'Back Online & Synced',
+        appState.offlineSimulated
+          ? 'Transactions will queue locally and sync automatically when reconnected.'
+          : 'All local wallet and trade records are synchronized with AskWealth Generation.'
+      );
+    }
+
+    function updateOfflineUI() {
+      const offline = isAppOffline();
+      const btn = document.getElementById('offline-toggle-btn');
+      const dot = document.getElementById('status-dot');
+      const label = document.getElementById('status-label');
+      const banner = document.getElementById('offline-banner');
+      const queueBadge = document.getElementById('queued-sync-count');
+
+      if (!btn || !dot || !label || !banner || !queueBadge) return;
+
+      if (offline) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] font-semibold border transition-all bg-amber-500/20 border-amber-400/40 text-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = 'Offline';
+        banner.classList.remove('hidden');
+        queueBadge.textContent = `${appState.queuedSyncCount || 0} Queued`;
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[10px] font-semibold border transition-all bg-emerald-500/15 border-emerald-400/30 text-emerald-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        label.textContent = 'Online';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function syncOfflineQueue(showToast = true) {
+      const synced = appState.queuedSyncCount || 0;
+      appState.offlineSimulated = false;
+      appState.queuedSyncCount = 0;
+      saveState(false);
+      if (showToast) {
+        pushNotification('Cloud Sync Complete', `${synced} cached record(s) verified with AskWealth Generation Vault.`);
+      }
+    }
+
+    function pushNotification(title, body) {
+      const notif = {
+        id: Date.now() + '-' + Math.floor(Math.random() * 1000),
+        title,
+        body,
+        time: 'Just now',
+        unread: true
+      };
+      appState.notifications.unshift(notif);
+      if (appState.notifications.length > 30) appState.notifications.pop();
+      saveState(false);
+      updateNotifBadge();
+
+      const toast = document.getElementById('push-toast');
+      const titleEl = document.getElementById('toast-title');
+      const bodyEl = document.getElementById('toast-body');
+      if (!toast || !titleEl || !bodyEl) return;
+
+      titleEl.textContent = title;
+      bodyEl.textContent = body;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        hidePushToast();
+      }, 4200);
+    }
+
+    function hidePushToast() {
+      const toast = document.getElementById('push-toast');
+      if (toast) toast.classList.remove('show');
+    }
+
+    function updateNotifBadge() {
+      const unreadCount = appState.notifications.filter(n => n.unread).length;
+      const badge = document.getElementById('notif-badge');
+      if (!badge) return;
+      badge.textContent = unreadCount;
+      badge.style.display = unreadCount > 0 ? 'flex' : 'none';
+    }
+
+    function renderNotificationsModal() {
+      const list = document.getElementById('notifications-list');
+      if (!list) return;
+      if (!appState.notifications.length) {
+        list.innerHTML = `<p class="text-center text-xs text-emerald-200/60 py-8">No notifications yet.</p>`;
+        return;
+      }
+      list.innerHTML = appState.notifications.map(n => `
+        <div class="p-3 rounded-2xl ${n.unread ? 'bg-emerald-500/15 border border-amber-400/30' : 'bg-black/35 border border-white/10'}">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-white">${escapeHtml(n.title)}</span>
+            <span class="text-[10px] text-amber-300">${escapeHtml(n.time)}</span>
+          </div>
+          <p class="text-[11px] text-emerald-100/80 mt-1">${escapeHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    function clearNotifications() {
+      appState.notifications.forEach(n => { n.unread = false; });
+      saveState(false);
+      updateNotifBadge();
+      renderNotificationsModal();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ----------------------------------------------------------------
+    // 5. DASHBOARD, WALLET, 24K GOLD VAULT & WITHDRAWAL LOGIC
+    // ----------------------------------------------------------------
+    function formatUSD(val) {
+      const num = Number(val) || 0;
+      return (num < 0 ? '-$' : '$') + Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getLockedMargin() {
+      return appState.openPositions.reduce((sum, p) => sum + (Number(p.margin) || 0), 0);
+    }
+
+    function getFloatingPnL() {
+      return appState.openPositions.reduce((sum, p) => {
+        const currentPrice = FOREX_PAIRS[p.pair]?.price ?? p.entry;
+        const diff = p.side === 'BUY' ? (currentPrice - p.entry) : (p.entry - currentPrice);
+        const multiplier = p.pair === 'XAU/USD' ? 100 : (p.pair === 'BTC/USD' ? 1 : 10000);
+        return sum + (diff * (Number(p.lots) || 0) * multiplier * 0.1);
+      }, 0);
+    }
+
+    function renderAllFinancials() {
+      const goldRate = Number(appState.goldPricePerGram) || 75.56;
+      const goldUsd = (Number(appState.goldGrams) || 0) * goldRate;
+      const lockedMargin = getLockedMargin();
+      const floatingPnL = getFloatingPnL();
+      const totalPortfolio = Math.max(0, (Number(appState.availableUsd) || 0) + goldUsd + (Number(appState.pendingCommissions) || 0) + lockedMargin + floatingPnL);
+
+      const totalEarnings =
+        (Number(appState.earningsBreakdown.affiliate) || 0) +
+        (Number(appState.earningsBreakdown.forex) || 0) +
+        (Number(appState.earningsBreakdown.ecommerce) || 0) +
+        (Number(appState.earningsBreakdown.rewards) || 0);
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      setText('dash-total-balance', formatUSD(totalPortfolio));
+      setText('dash-gold-grams', `${(Number(appState.goldGrams) || 0).toFixed(2)}g`);
+      setText('dash-stream-total', (totalEarnings >= 0 ? '+' : '') + formatUSD(totalEarnings));
+
+      const pnlBadge = document.getElementById('dash-pnl-badge');
+      if (pnlBadge) {
+        const pct = totalPortfolio > 0 ? (floatingPnL / totalPortfolio) * 100 : 0;
+        pnlBadge.textContent = `${floatingPnL >= 0 ? '+' : ''}${formatUSD(floatingPnL)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+        pnlBadge.className = floatingPnL >= 0
+          ? 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-400/20 text-emerald-300 border border-emerald-400/30'
+          : 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
+      }
+
+      const floatEl = document.getElementById('dash-floating-pnl');
+      if (floatEl) {
+        floatEl.textContent = (floatingPnL >= 0 ? '+' : '') + formatUSD(floatingPnL);
+        floatEl.className = floatingPnL >= 0 ? 'text-emerald-300 font-bold' : 'text-rose-400 font-bold';
+      }
+
+      setText('stat-affiliate', formatUSD(appState.earningsBreakdown.affiliate));
+      setText('stat-forex', (appState.earningsBreakdown.forex >= 0 ? '+' : '') + formatUSD(appState.earningsBreakdown.forex));
+      setText('stat-ecommerce', formatUSD(appState.earningsBreakdown.ecommerce));
+      setText('stat-rewards', formatUSD(appState.earningsBreakdown.rewards));
+
+      // Wallet updates
+      setText('wallet-available-usd', formatUSD(appState.availableUsd));
+      setText('wallet-gold-usd', formatUSD(goldUsd));
+      setText('wallet-pending', formatUSD(appState.pendingCommissions));
+      setText('wallet-margin', formatUSD(lockedMargin));
+      setText('gold-grams-badge', `${((Number(appState.goldGrams) || 0) / 31.1035).toFixed(4)} oz`);
+      setText('gold-rate-label', `$${goldRate.toFixed(2)}/g`);
+
+      updateSpinWheelUI();
+      renderSparkline();
+      renderDashboardActivity();
+      renderWalletLedger();
+      renderOpenPositions();
+    }
+
+    function convertUsdToGold() {
+      const input = document.getElementById('gold-convert-usd');
+      const msg = document.getElementById('gold-convert-msg');
+      const usd = parseFloat(input ? input.value : '');
+      const rate = Number(appState.goldPricePerGram) || 75.56;
+
+      if (!msg) return;
+      msg.classList.add('hidden');
+
+      if (isNaN(usd) || usd <= 0) {
+        msg.textContent = 'Enter a valid USD amount greater than $0.00.';
+        msg.classList.remove('hidden');
+        return;
+      }
+      if (usd > appState.availableUsd) {
+        msg.textContent = 'Insufficient Available Liquid USD for this gold purchase.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      const grams = Number((usd / rate).toFixed(4));
+      appState.availableUsd = Number((appState.availableUsd - usd).toFixed(2));
+      appState.goldGrams = Number(((Number(appState.goldGrams) || 0) + grams).toFixed(4));
+      appState.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        category: 'E-Commerce',
+        title: `24K Gold Vault Purchase (+${grams.toFixed(4)}g XAU)`,
+        amount: -Number(usd.toFixed(2)),
+        type: 'debit',
+        time: 'Just now'
+      });
+
+      if (input) input.value = '';
+      saveState(true);
+      renderAllFinancials();
+      pushNotification('24K Gold Credited', `Added ${grams.toFixed(4)}g XAU (${formatUSD(usd)}) to your Gold Vault.`);
+    }
+
+    function sellAllGoldToUsd() {
+      const msg = document.getElementById('gold-convert-msg');
+      const grams = Number(appState.goldGrams) || 0;
+      const rate = Number(appState.goldPricePerGram) || 75.56;
+
+      if (!msg) return;
+      msg.classList.add('hidden');
+
+      if (grams <= 0) {
+        msg.textContent = 'Your 24K Gold Vault is currently 0.00g.';
+        msg.classList.remove('hidden');
+        return;
+      }
+
+      const usdProceeds = Number((grams * rate).toFixed(2));
+      appState.goldGrams = 0;
+      appState.availableUsd = Number((appState.availableUsd + usdProceeds).toFixed(2));
+      appState.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        category: 'E-Commerce',
+        title: `24K Gold Vault Redemption (${grams.toFixed(4)}g XAU)`,
+        amount: usdProceeds,
+        type: 'credit',
+        time: 'Just now'
+      });
+
+      saveState(true);
+      renderAllFinancials();
+      pushNotification('Gold Redeemed to USD', `${formatUSD(usdProceeds)} credited to your Available Liquid USD wallet.`);
+    }
+
+    function renderSparkline() {
+      const sparkLine = document.getElementById('spark-line');
+      const sparkArea = document.getElementById('spark-area');
+      const sparkDot = document.getElementById('spark-dot');
+      if (!sparkLine || !sparkArea || !sparkDot) return;
+
+      const rawData = Array.isArray(appState.sparkline) && appState.sparkline.length > 1
+        ? appState.sparkline.map(n => Number(n) || 0)
+        : [0, 0, 0, 0, 0, 0, 0];
+
+      const minVal = Math.min(...rawData);
+      const maxVal = Math.max(...rawData);
+      const span = maxVal - minVal;
+      const min = span === 0 ? minVal - 1 : minVal - span * 0.1;
+      const max = span === 0 ? maxVal + 1 : maxVal + span * 0.1;
+
+      const width = 320;
+      const height = 76;
+
+      const points = rawData.map((val, idx) => {
+        const x = (idx / (rawData.length - 1)) * (width - 10) + 5;
+        const y = height - ((val - min) / (max - min)) * (height - 14) - 6;
+        return [x, y];
+      });
+
+      const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L${points[points.length - 1][0].toFixed(1)},${height} L${points[0][0].toFixed(1)},${height} Z`;
+
+      sparkLine.setAttribute('d', linePath);
+      sparkArea.setAttribute('d', areaPath);
+      const last = points[points.length - 1];
+      sparkDot.setAttribute('cx', last[0]);
+      sparkDot.setAttribute('cy', last[1]);
+    }
+
+    function renderDashboardActivity() {
+      const container = document.getElementById('dashboard-activity-list');
+      if (!container) return;
+      const recent = appState.transactions.slice(0, 4);
+      if (recent.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-emerald-200/60 py-5">No activity recorded yet. Deposit funds, trade Forex, or shop the catalog to begin.</p>`;
+        return;
+      }
+      container.innerHTML = recent.map(tx => {
+        const isCredit = Number(tx.amount) >= 0;
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-black/30 border border-white/5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl ${isCredit ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'} flex items-center justify-center shrink-0">
+                <i data-lucide="${isCredit ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
+              </div>
+              <div class="truncate">
+                <p class="text-xs font-semibold text-white truncate">${escapeHtml(tx.title)}</p>
+                <p class="text-[10px] text-emerald-200/60">${escapeHtml(tx.category)} • ${escapeHtml(tx.time)}</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold ${isCredit ? 'text-emerald-300' : 'text-amber-300'} shrink-0 ml-2">
+              ${isCredit ? '+' : ''}${formatUSD(tx.amount)}
+            </span>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function filterLedger(cat) {
+      currentLedgerFilter = cat;
+      document.querySelectorAll('.ledger-pill').forEach(btn => {
+        if (btn.dataset.ledgerFilter === cat) {
+          btn.className = 'ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-amber-400 text-obsidian shrink-0';
+        } else {
+          btn.className = 'ledger-pill px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-emerald-100 shrink-0';
+        }
+      });
+      renderWalletLedger();
+    }
+
+    function renderWalletLedger() {
+      const filtered = currentLedgerFilter === 'ALL'
+        ? appState.transactions
+        : appState.transactions.filter(t => t.category === currentLedgerFilter);
+
+      const countEl = document.getElementById('ledger-count');
+      if (countEl) countEl.textContent = `${filtered.length} records`;
+
+      const container = document.getElementById('wallet-ledger-list');
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-emerald-200/60 py-6">No transactions in this category yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(tx => {
+        const isCredit = Number(tx.amount) >= 0;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-black/35 border border-white/10">
+            <div class="min-w-0 pr-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-amber-300 font-semibold">${escapeHtml(tx.category)}</span>
+                <span class="text-[10px] text-emerald-200/60">${escapeHtml(tx.time)}</span>
+              </div>
+              <p class="text-xs font-semibold text-white truncate mt-1">${escapeHtml(tx.title)}</p>
+            </div>
+            <span class="text-xs font-extrabold ${isCredit ? 'text-emerald-300' : 'text-rose-300'} shrink-0">
+              ${isCredit ? '+' : ''}${formatUSD(tx.amount)}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function exportStatement(format) {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        platform: 'AskWealth Generation (AWG)',
+        balances: {
+          availableUsd: appState.availableUsd,
+          goldGrams: appState.goldGrams,
+          goldUsd: Number(((appState.goldGrams || 0) * (appState.goldPricePerGram || 75.56)).toFixed(2)),
+          pendingCommissions: appState.pendingCommissions,
+          lockedMargin: getLockedMargin(),
+          floatingForexPnL: Number(getFloatingPnL().toFixed(2)),
+          loyaltyPoints: appState.loyaltyPoints
+        },
+        transactions: appState.transactions,
+        openPositions: appState.openPositions
+      };
+
+      let content = '';
+      let mime = 'text/plain;charset=utf-8';
+      let ext = 'txt';
+
+      if (format === 'json') {
+        content = JSON.stringify(payload, null, 2);
+        mime = 'application/json;charset=utf-8';
+        ext = 'json';
+      } else {
+        const headers = ['ID', 'Category', 'Title', 'AmountUSD', 'Type', 'Timestamp'];
+        const rows = appState.transactions.map(t => [
+          t.id || '',
+          t.category || '',
+          `"${String(t.title || '').replace(/"/g, '""')}"`,
+          Number(t.amount || 0).toFixed(2),
+          t.type || (Number(t.amount) >= 0 ? 'credit' : 'debit'),
+          `"${String(t.time || '').replace(/"/g, '""')}"`
+        ].join(','));
+        content = [headers.join(','), ...rows].join('\n');
+        mime = 'text/csv;charset=utf-8';
+        ext = 'csv';
+      }
+
+      try {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `askwealth-generation-statement.${ext}`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        pushNotification('Statement Exported', `Downloaded ${ext.toUpperCase()} financial statement.`);
+      } catch (_) {
+        pushNotification('Export Ready', `${ext.toUpperCase()} statement compiled (${appState.transactions.length} entries).`);
+      }
+    }
+
+    function setMaxWithdraw() {
+      const amtInput = document.getElementById('withdraw-amount');
+      if (amtInput) amtInput.value = Number(appState.availableUsd || 0).toFixed(2);
+    }
+
+    function submitWithdrawal() {
+      const amtInput = document.getElementById('withdraw-amount');
+      const addrInput = document.getElementById('withdraw-address');
+      const methodSelect = document.getElementById('withdraw-method');
+      const errEl = document.getElementById('withdraw-error');
+
+      const amount = parseFloat(amtInput ? amtInput.value : '');
+      const address = (addrInput ? addrInput.value : '').trim();
+      const method = methodSelect ? methodSelect.value : 'USDT (TRC20 Instant)';
+
+      if (!errEl) return;
+      errEl.classList.add('hidden');
+
+      if (!address || address.length < 4) {
+        errEl.textContent = 'Please enter a valid destination wallet address or account.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (isNaN(amount) || amount < 10) {
+        errEl.textContent = 'Minimum withdrawal amount is $10.00 USD.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (amount > appState.availableUsd) {
+        errEl.textContent = 'Insufficient Available USD balance.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      appState.availableUsd = Number((appState.availableUsd - amount).toFixed(2));
+      appState.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        category: 'Withdrawal',
+        title: `${method} Payout (${address.slice(0, 8)}...)`,
+        amount: -Number(amount.toFixed(2)),
+        type: 'debit',
+        time: 'Just now'
+      });
+
+      saveState(true);
+      renderAllFinancials();
+      closeModal('withdraw-modal');
+      if (amtInput) amtInput.value = '';
+
+      pushNotification(
+        'Withdrawal Dispatched',
+        `${formatUSD(amount)} sent via ${method}. ${isAppOffline() ? '(Cached offline for sync)' : ''}`
+      );
+    }
+
+    function submitDeposit() {
+      const amtInput = document.getElementById('deposit-amount');
+      const methodSelect = document.getElementById('deposit-method');
+      const errEl = document.getElementById('deposit-error');
+
+      const amount = parseFloat(amtInput ? amtInput.value : '');
+      const method = methodSelect ? methodSelect.value : 'Instant Deposit';
+
+      if (errEl) errEl.classList.add('hidden');
+
+      if (isNaN(amount) || amount <= 0) {
+        if (errEl) {
+          errEl.textContent = 'Please enter a deposit amount greater than $0.00.';
+          errEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const earnedPoints = Math.floor(amount / 10);
+      appState.availableUsd = Number((appState.availableUsd + amount).toFixed(2));
+      appState.loyaltyPoints = (Number(appState.loyaltyPoints) || 0) + earnedPoints;
+      const lastSpark = appState.sparkline[appState.sparkline.length - 1] || 0;
+      appState.sparkline[appState.sparkline.length - 1] = Number((lastSpark + amount).toFixed(2));
+
+      appState.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        category: 'AI Marketing',
+        title: `${method} Capital Deposit`,
+        amount: Number(amount.toFixed(2)),
+        type: 'credit',
+        time: 'Just now'
+      });
+
+      saveState(true);
+      renderAllFinancials();
+      closeModal('deposit-modal');
+      if (amtInput) amtInput.value = '';
+      pushNotification(
+        'Deposit Credited',
+        `${formatUSD(amount)} added to your AskWealth Generation vault (+${earnedPoints} loyalty pts).`
+      );
+    }
+
+    // ----------------------------------------------------------------
+    // 6. GOLDEN REWARDS SPIN WHEEL (EARNED LOYALTY POINTS)
+    // ----------------------------------------------------------------
+    let wheelRotation = 0;
+    let isSpinning = false;
+    const SPIN_COST_POINTS = 100;
+
+    function updateSpinWheelUI() {
+      const ptsEl = document.getElementById('spin-points-count');
+      const btn = document.getElementById('spin-action-btn');
+      const pts = Number(appState.loyaltyPoints) || 0;
+      if (ptsEl) ptsEl.textContent = `${pts} pts`;
+      if (btn && !isSpinning) {
+        btn.disabled = pts < SPIN_COST_POINTS;
+        btn.textContent = pts >= SPIN_COST_POINTS ? 'Spin & Win Now (100 pts)' : `Earn ${SPIN_COST_POINTS - pts} More Pts to Spin`;
+        btn.classList.toggle('opacity-50', pts < SPIN_COST_POINTS);
+      }
+    }
+
+    function spinGoldenWheel() {
+      if (isSpinning) return;
+      const pts = Number(appState.loyaltyPoints) || 0;
+      const resEl = document.getElementById('spin-result-text');
+      if (pts < SPIN_COST_POINTS) {
+        if (resEl) {
+          resEl.innerHTML = `Need <strong class="text-amber-300">${SPIN_COST_POINTS} loyalty points</strong> to spin (earned via deposits &amp; marketplace orders).`;
+        }
+        updateSpinWheelUI();
+        return;
+      }
+
+      isSpinning = true;
+      appState.loyaltyPoints = pts - SPIN_COST_POINTS;
+      saveState(false);
+
+      const btn = document.getElementById('spin-action-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Spinning 24K Vault...';
+      }
+
+      const rewards = [
+        { label: '$25.00 Cash Bonus', usd: 25, gold: 0 },
+        { label: '$100.00 VIP Reward', usd: 100, gold: 0 },
+        { label: '$50.00 Trading Credit', usd: 50, gold: 0 },
+        { label: '0.50g 24K Gold Bullion', usd: 0, gold: 0.5 },
+        { label: '$15.00 Cashback', usd: 15, gold: 0 },
+        { label: '$250.00 Grand Jackpot', usd: 250, gold: 0 }
+      ];
+
+      const winIdx = Math.floor(Math.random() * rewards.length);
+      const extraSpins = 1440 + (360 - winIdx * 60 - 30);
+      wheelRotation += extraSpins;
+
+      const wheel = document.getElementById('wheel-spinner');
+      if (wheel) wheel.style.transform = `rotate(${wheelRotation}deg)`;
+
+      setTimeout(() => {
+        const prize = rewards[winIdx];
+        if (prize.usd > 0) {
+          appState.availableUsd = Number((appState.availableUsd + prize.usd).toFixed(2));
+          appState.earningsBreakdown.rewards = Number((appState.earningsBreakdown.rewards + prize.usd).toFixed(2));
+          const lastIdx = appState.sparkline.length - 1;
+          appState.sparkline[lastIdx] = Number(((appState.sparkline[lastIdx] || 0) + prize.usd).toFixed(2));
+          appState.transactions.unshift({
+            id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+            category: 'AI Marketing',
+            title: `Golden Wheel: ${prize.label}`,
+            amount: prize.usd,
+            type: 'credit',
+            time: 'Just now'
+          });
+        }
+        if (prize.gold > 0) {
+          appState.goldGrams = Number(((Number(appState.goldGrams) || 0) + prize.gold).toFixed(4));
+          const goldVal = Number((prize.gold * (Number(appState.goldPricePerGram) || 75.56)).toFixed(2));
+          appState.earningsBreakdown.rewards = Number((appState.earningsBreakdown.rewards + goldVal).toFixed(2));
+          appState.transactions.unshift({
+            id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+            category: 'E-Commerce',
+            title: `Golden Wheel: ${prize.label}`,
+            amount: goldVal,
+            type: 'credit',
+            time: 'Just now'
+          });
+        }
+
+        saveState(true);
+        renderAllFinancials();
+        if (resEl) {
+          resEl.innerHTML = `<strong class="text-amber-300">Reward Claimed!</strong> You won ${escapeHtml(prize.label)}!`;
+        }
+        pushNotification('Golden Wheel Reward!', `You unlocked ${prize.label} in your AskWealth Generation vault.`);
+
+        isSpinning = false;
+        updateSpinWheelUI();
+      }, 4100);
+    }
+
+    // ----------------------------------------------------------------
+    // 7. E-COMMERCE MARKETPLACE & INSTANT CHECKOUT
+    // ----------------------------------------------------------------
+    function setShopCategory(cat) {
+      currentShopCategory = cat;
+      document.querySelectorAll('.shop-cat-btn').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-obsidian shrink-0';
+        } else {
+          btn.className = 'shop-cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold glass-card text-emerald-100 shrink-0';
+        }
+      });
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const searchEl = document.getElementById('shop-search');
+      const query = (searchEl ? searchEl.value : '').toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentShopCategory === 'All' || p.category === currentShopCategory;
+        const matchQuery = p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="glass-card rounded-3xl p-3 flex flex-col justify-between border border-amber-400/20">
+          <div>
+            <div class="relative h-24 rounded-2xl bg-gradient-to-br from-emerald-900/80 via-obsidian to-amber-900/40 border border-white/10 flex items-center justify-center mb-2.5">
+              <i data-lucide="${p.icon}" class="w-9 h-9 text-amber-300"></i>
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-bold bg-amber-400 text-obsidian">${p.commRate}% Comm.</span>
+              <span class="absolute bottom-2 right-2 text-[10px] font-semibold text-emerald-200 flex items-center gap-0.5">
+                &#9733; ${p.rating}
+              </span>
+            </div>
+            <span class="text-[9px] uppercase tracking-wider text-emerald-300 font-semibold">${escapeHtml(p.category)}</span>
+            <h4 class="text-xs font-bold text-white line-clamp-2 mt-0.5 leading-snug">${escapeHtml(p.name)}</h4>
+          </div>
+
+          <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between">
+            <span class="text-sm font-extrabold text-amber-300">$${p.price.toFixed(2)}</span>
+            <button type="button" onclick="addToCart('${p.id}')" class="px-2.5 py-1.5 rounded-xl emerald-btn text-[11px] flex items-center gap-1">
+              <i data-lucide="plus" class="w-3 h-3"></i> Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      updateCartBadge();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = appState.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        appState.cart.push({ id: productId, qty: 1 });
+      }
+      saveState(true);
+      updateCartBadge();
+      pushNotification('Added to AWG Cart', `${prod.name} (${prod.commRate}% cashback eligible).`);
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('cart-badge');
+      if (!badge) return;
+      const totalQty = appState.cart.reduce((sum, i) => sum + (Number(i.qty) || 0), 0);
+      badge.textContent = totalQty;
+    }
+
+    function renderCartModal() {
+      const container = document.getElementById('cart-items-list');
+      const totalEl = document.getElementById('cart-total');
+      const cbEl = document.getElementById('cart-cashback');
+      const errEl = document.getElementById('cart-error');
+      if (errEl) errEl.classList.add('hidden');
+      if (!container || !totalEl || !cbEl) return;
+
+      if (appState.cart.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-emerald-200/60 py-8">Your luxury cart is empty.</p>`;
+        totalEl.textContent = '$0.00';
+        cbEl.textContent = '+$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      let cashback = 0;
+
+      container.innerHTML = appState.cart.map(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        if (!prod) return '';
+        const qty = Number(item.qty) || 1;
+        const lineTotal = prod.price * qty;
+        subtotal += lineTotal;
+        cashback += lineTotal * (prod.commRate / 100);
+
+        return `
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(prod.name)}</p>
+              <p class="text-[11px] text-amber-300">$${prod.price.toFixed(2)} &times; ${qty} <span class="text-emerald-300">(${prod.commRate}% back)</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-white/10 text-white text-xs font-bold">-</button>
+              <span class="text-xs font-bold w-4 text-center">${qty}</span>
+              <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-emerald-500/30 text-emerald-200 text-xs font-bold">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatUSD(subtotal);
+      cbEl.textContent = '+' + formatUSD(cashback);
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = appState.cart.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      appState.cart[idx].qty = (Number(appState.cart[idx].qty) || 0) + delta;
+      if (appState.cart[idx].qty <= 0) {
+        appState.cart.splice(idx, 1);
+      }
+      saveState(true);
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function checkoutCart() {
+      const errEl = document.getElementById('cart-error');
+      if (errEl) errEl.classList.add('hidden');
+      if (appState.cart.length === 0) return;
+
+      let subtotal = 0;
+      let cashback = 0;
+      appState.cart.forEach(item => {
+        const prod = PRODUCTS.find(p => p.id === item.id);
+        if (!prod) return;
+        const qty = Number(item.qty) || 1;
+        subtotal += prod.price * qty;
+        cashback += (prod.price * qty) * (prod.commRate / 100);
+      });
+
+      if (subtotal > appState.availableUsd) {
+        if (errEl) {
+          errEl.textContent = `Insufficient Available USD (${formatUSD(appState.availableUsd)} available). Deposit funds first.`;
+          errEl.classList.remove('hidden');
+        }
+        pushNotification('Insufficient Balance', 'Please deposit funds into your AskWealth Generation USD Wallet first.');
+        return;
+      }
+
+      const itemCount = appState.cart.reduce((s, i) => s + (Number(i.qty) || 1), 0);
+      const earnedPts = Math.floor(subtotal / 10);
+      appState.availableUsd = Number((appState.availableUsd - subtotal + cashback).toFixed(2));
+      appState.earningsBreakdown.ecommerce = Number((appState.earningsBreakdown.ecommerce + cashback).toFixed(2));
+      appState.loyaltyPoints = (Number(appState.loyaltyPoints) || 0) + earnedPts;
+
+      appState.transactions.unshift(
+        {
+          id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+          category: 'E-Commerce',
+          title: 'Instant Affiliate Cashback Credited',
+          amount: Number(cashback.toFixed(2)),
+          type: 'credit',
+          time: 'Just now'
+        },
+        {
+          id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+          category: 'E-Commerce',
+          title: `AWG Marketplace Order (${itemCount} item${itemCount === 1 ? '' : 's'})`,
+          amount: -Number(subtotal.toFixed(2)),
+          type: 'debit',
+          time: 'Just now'
+        }
+      );
+
+      appState.cart = [];
+      saveState(true);
+      updateCartBadge();
+      renderAllFinancials();
+      closeModal('cart-modal');
+      pushNotification('Order Confirmed!', `Paid ${formatUSD(subtotal)} &amp; earned +${formatUSD(cashback)} cashback (+${earnedPts} pts).`);
+    }
+
+    // ----------------------------------------------------------------
+    // 8. LIVE INTERACTIVE FOREX TERMINAL & HTML5 CANDLESTICK GRAPH
+    // ----------------------------------------------------------------
+    const FOREX_PAIRS = {
+      'XAU/USD': { price: 2350.40, startPrice: 2350.40, spread: 0.20, decimals: 2, vol: 1.4, candles: [] },
+      'EUR/USD': { price: 1.0865, startPrice: 1.0865, spread: 0.0002, decimals: 4, vol: 0.0008, candles: [] },
+      'GBP/USD': { price: 1.2740, startPrice: 1.2740, spread: 0.0003, decimals: 4, vol: 0.0010, candles: [] },
+      'BTC/USD': { price: 68420.00, startPrice: 68420.00, spread: 15.00, decimals: 2, vol: 140.0, candles: [] }
+    };
+
+    let activePair = 'XAU/USD';
+    let activeTimeframe = '1M';
+    let hoverCandleIndex = -1;
+
+    function initForexCandles() {
+      Object.keys(FOREX_PAIRS).forEach(pairKey => {
+        const info = FOREX_PAIRS[pairKey];
+        let p = info.startPrice * 0.996;
+        const arr = [];
+        for (let i = 0; i < 36; i++) {
+          const open = p;
+          const change = (Math.random() - 0.47) * info.vol;
+          const close = Math.max(0.0001, open + change);
+          const high = Math.max(open, close) + Math.random() * info.vol * 0.6;
+          const low = Math.max(0.0001, Math.min(open, close) - Math.random() * info.vol * 0.6);
+          arr.push({ open, high, low, close });
+          p = close;
+        }
+        info.candles = arr;
+        info.price = arr[arr.length - 1].close;
+      });
+    }
+
+    function selectForexPair(pair) {
+      if (!FOREX_PAIRS[pair]) return;
+      activePair = pair;
+      document.querySelectorAll('.pair-btn').forEach(btn => {
+        if (btn.dataset.pair === pair) {
+          btn.className = 'pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-amber-400 text-obsidian';
+        } else {
+          btn.className = 'pair-btn px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-100';
+        }
+      });
+      updateForexHeaderUI();
+      resizeForexCanvas();
+      drawForexChart();
+    }
+
+    function setTimeframe(tf) {
+      activeTimeframe = tf;
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        if (btn.dataset.tf === tf) {
+          btn.className = 'tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-500 text-obsidian';
+        } else {
+          btn.className = 'tf-btn px-2 py-0.5 rounded-lg text-[10px] font-bold text-emerald-200';
+        }
+      });
+      const info = FOREX_PAIRS[activePair];
+      info.candles.forEach(c => {
+        const jitter = (Math.random() - 0.5) * info.vol * 0.3;
+        c.high += Math.abs(jitter);
+        c.low = Math.max(0.0001, c.low - Math.abs(jitter));
+      });
+      drawForexChart();
+    }
+
+    function updateForexHeaderUI() {
+      const info = FOREX_PAIRS[activePair];
+      if (!info) return;
+      const dec = info.decimals;
+      const buyPrice = info.price;
+      const sellPrice = Math.max(0.0001, info.price - info.spread);
+      const pctChange = info.startPrice ? ((buyPrice - info.startPrice) / info.startPrice) * 100 : 0;
+
+      const liveEl = document.getElementById('forex-live-price');
+      const spreadEl = document.getElementById('forex-spread');
+      const sellBtnPrice = document.getElementById('btn-sell-price');
+      const buyBtnPrice = document.getElementById('btn-buy-price');
+      const changePill = document.getElementById('forex-change-pill');
+
+      if (liveEl) liveEl.textContent = buyPrice.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      if (spreadEl) spreadEl.textContent = `Spread: ${info.spread}`;
+      if (sellBtnPrice) sellBtnPrice.textContent = sellPrice.toFixed(dec);
+      if (buyBtnPrice) buyBtnPrice.textContent = buyPrice.toFixed(dec);
+      if (changePill) {
+        changePill.textContent = `${pctChange >= 0 ? '+' : ''}${pctChange.toFixed(2)}%`;
+        changePill.className = pctChange >= 0
+          ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300'
+          : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300';
+      }
+    }
+
+    function updateMarginReq() {
+      const lotSelect = document.getElementById('trade-lot');
+      const marginEl = document.getElementById('order-margin-req');
+      const lots = parseFloat(lotSelect ? lotSelect.value : '0.1') || 0.1;
+      if (marginEl) marginEl.textContent = formatUSD(lots * 500);
+    }
+
+    function executeForexOrder(side) {
+      const lotSelect = document.getElementById('trade-lot');
+      const lots = parseFloat(lotSelect ? lotSelect.value : '0.10') || 0.10;
+      const margin = Number((lots * 500).toFixed(2));
+
+      if (margin > appState.availableUsd) {
+        pushNotification('Margin Insufficient', `Need ${formatUSD(margin)} available USD for ${lots.toFixed(2)} Lot.`);
+        return;
+      }
+
+      const info = FOREX_PAIRS[activePair];
+      const entry = side === 'BUY' ? info.price : Math.max(0.0001, info.price - info.spread);
+      const tpRaw = parseFloat(document.getElementById('trade-tp')?.value || '');
+      const slRaw = parseFloat(document.getElementById('trade-sl')?.value || '');
+
+      appState.availableUsd = Number((appState.availableUsd - margin).toFixed(2));
+      appState.openPositions.unshift({
+        id: 'POS-' + Math.floor(100 + Math.random() * 899),
+        pair: activePair,
+        side,
+        lots,
+        entry: Number(entry.toFixed(info.decimals)),
+        margin,
+        tp: Number.isFinite(tpRaw) && tpRaw > 0 ? tpRaw : null,
+        sl: Number.isFinite(slRaw) && slRaw > 0 ? slRaw : null,
+        openedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+
+      saveState(true);
+      renderAllFinancials();
+      pushNotification(
+        `${side} ${activePair} Executed`,
+        `${lots.toFixed(2)} Lot @ ${entry.toFixed(info.decimals)} | Margin: ${formatUSD(margin)}`
+      );
+    }
+
+    function evaluateAutoTpSl() {
+      if (!Array.isArray(appState.openPositions) || appState.openPositions.length === 0) return;
+      const triggeredIds = [];
+      appState.openPositions.forEach(pos => {
+        const info = FOREX_PAIRS[pos.pair];
+        if (!info) return;
+        const px = info.price;
+        if (pos.side === 'BUY') {
+          if ((pos.tp && px >= pos.tp) || (pos.sl && px <= pos.sl)) triggeredIds.push(pos.id);
+        } else {
+          if ((pos.tp && px <= pos.tp) || (pos.sl && px >= pos.sl)) triggeredIds.push(pos.id);
+        }
+      });
+      triggeredIds.forEach(id => closeForexPosition(id));
+    }
+
+    function closeForexPosition(posId) {
+      const idx = appState.openPositions.findIndex(p => p.id === posId);
+      if (idx === -1) return;
+
+      const pos = appState.openPositions[idx];
+      const currentPrice = FOREX_PAIRS[pos.pair]?.price ?? pos.entry;
+      const diff = pos.side === 'BUY' ? (currentPrice - pos.entry) : (pos.entry - currentPrice);
+      const multiplier = pos.pair === 'XAU/USD' ? 100 : (pos.pair === 'BTC/USD' ? 1 : 10000);
+      const realizedPnL = Number((diff * (Number(pos.lots) || 0) * multiplier * 0.1).toFixed(2));
+      const margin = Number(pos.margin) || 0;
+
+      appState.availableUsd = Number((appState.availableUsd + margin + realizedPnL).toFixed(2));
+      appState.earningsBreakdown.forex = Number((appState.earningsBreakdown.forex + realizedPnL).toFixed(2));
+      const lastIdx = appState.sparkline.length - 1;
+      appState.sparkline[lastIdx] = Number(((appState.sparkline[lastIdx] || 0) + realizedPnL).toFixed(2));
+
+      appState.transactions.unshift({
+        id: 'TX-' + Math.floor(1000 + Math.random() * 9000),
+        category: 'Forex',
+        title: `Closed ${pos.side} ${pos.pair} (${Number(pos.lots).toFixed(2)} Lot)`,
+        amount: realizedPnL,
+        type: realizedPnL >= 0 ? 'credit' : 'debit',
+        time: 'Just now'
+      });
+
+      appState.openPositions.splice(idx, 1);
+      saveState(true);
+      renderAllFinancials();
+
+      pushNotification(
+        'Position Closed',
+        `${pos.pair} ${pos.side} settled with ${realizedPnL >= 0 ? '+' : ''}${formatUSD(realizedPnL)} PnL.`
+      );
+    }
+
+    function renderOpenPositions() {
+      const list = document.getElementById('open-positions-list');
+      const countEl = document.getElementById('open-pos-count');
+      const badge = document.getElementById('total-floating-badge');
+
+      if (countEl) countEl.textContent = appState.openPositions.length;
+
+      const totalFloat = getFloatingPnL();
+      if (badge) {
+        badge.textContent = (totalFloat >= 0 ? '+' : '') + formatUSD(totalFloat);
+        badge.className = `text-xs font-bold ${totalFloat >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+      }
+
+      if (!list) return;
+
+      if (appState.openPositions.length === 0) {
+        list.innerHTML = `<p class="text-center text-xs text-emerald-200/60 py-4">No active positions. Execute a BUY or SELL order above.</p>`;
+        return;
+      }
+
+      list.innerHTML = appState.openPositions.map(pos => {
+        const info = FOREX_PAIRS[pos.pair] || { price: pos.entry, decimals: 2 };
+        const diff = pos.side === 'BUY' ? (info.price - pos.entry) : (pos.entry - info.price);
+        const multiplier = pos.pair === 'XAU/USD' ? 100 : (pos.pair === 'BTC/USD' ? 1 : 10000);
+        const pnl = diff * (Number(pos.lots) || 0) * multiplier * 0.1;
+
+        return `
+          <div class="p-3 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold ${pos.side === 'BUY' ? 'bg-emerald-500/25 text-emerald-300' : 'bg-rose-500/25 text-rose-300'}">${escapeHtml(pos.side)}</span>
+                <span class="text-xs font-bold text-white">${escapeHtml(pos.pair)}</span>
+                <span class="text-[10px] text-amber-300">${Number(pos.lots).toFixed(2)} Lot</span>
+              </div>
+              <p class="text-[10px] text-emerald-200/70 mt-1">Entry: ${Number(pos.entry).toFixed(info.decimals)} &rarr; Now: ${info.price.toFixed(info.decimals)}</p>
+            </div>
+            <div class="text-right flex items-center gap-2">
+              <div>
+                <p class="text-xs font-extrabold ${pnl >= 0 ? 'text-emerald-300' : 'text-rose-400'}">${pnl >= 0 ? '+' : ''}${formatUSD(pnl)}</p>
+                <p class="text-[9px] text-emerald-200/50">Margin $${Number(pos.margin).toFixed(2)}</p>
+              </div>
+              <button type="button" onclick="closeForexPosition('${pos.id}')" class="px-2.5 py-1.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold hover:bg-amber-400 hover:text-obsidian transition">
+                Close
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resizeForexCanvas() {
+      const canvas = document.getElementById('forex-canvas');
+      if (!canvas || !canvas.parentElement) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const width = rect.width > 0 ? rect.width : 360;
+      const height = rect.height > 0 ? rect.height : 192;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+
+    function drawForexChart() {
+      const canvas = document.getElementById('forex-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      if (w <= 0 || h <= 0) return;
+
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+
+      const info = FOREX_PAIRS[activePair];
+      const candles = info ? info.candles : [];
+      if (!candles || candles.length === 0) {
+        ctx.restore();
+        return;
+      }
+
+      let minPrice = Infinity;
+      let maxPrice = -Infinity;
+      candles.forEach(c => {
+        if (c.low < minPrice) minPrice = c.low;
+        if (c.high > maxPrice) maxPrice = c.high;
+      });
+      const pad = (maxPrice - minPrice) * 0.14 || 1;
+      minPrice -= pad;
+      maxPrice += pad;
+
+      const mapY = (val) => h - ((val - minPrice) / (maxPrice - minPrice)) * (h - 20) - 10;
+
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.10)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const gy = (h / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(w, gy);
+        ctx.stroke();
+      }
+
+      const rightMargin = Math.min(54, Math.max(42, w * 0.15));
+      const plotW = Math.max(60, w - rightMargin);
+      const step = plotW / candles.length;
+      const candleW = Math.max(3, step * 0.62);
+
+      candles.forEach((c, idx) => {
+        const x = idx * step + step / 2;
+        const yOpen = mapY(c.open);
+        const yClose = mapY(c.close);
+        const yHigh = mapY(c.high);
+        const yLow = mapY(c.low);
+        const bullish = c.close >= c.open;
+
+        ctx.strokeStyle = bullish ? '#10b981' : '#f43f5e';
+        ctx.fillStyle = bullish ? '#10b981' : '#f43f5e';
+        ctx.lineWidth = 1.2;
+
+        ctx.beginPath();
+        ctx.moveTo(x, yHigh);
+        ctx.lineTo(x, yLow);
+        ctx.stroke();
+
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyH = Math.max(2, Math.abs(yClose - yOpen));
+        ctx.fillRect(x - candleW / 2, bodyTop, candleW, bodyH);
+      });
+
+      ctx.beginPath();
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 1.8;
+      candles.forEach((c, idx) => {
+        const slice = candles.slice(Math.max(0, idx - 4), idx + 1);
+        const avg = slice.reduce((s, item) => s + item.close, 0) / slice.length;
+        const x = idx * step + step / 2;
+        const y = mapY(avg);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      const lastPrice = candles[candles.length - 1].close;
+      const liveY = mapY(lastPrice);
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#d4af37';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, liveY);
+      ctx.lineTo(plotW, liveY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = '#d4af37';
+      ctx.fillRect(plotW + 2, liveY - 9, rightMargin - 4, 18);
+      ctx.fillStyle = '#030d0b';
+      ctx.font = 'bold 9px Inter, sans-serif';
+      ctx.fillText(lastPrice.toFixed(info.decimals > 2 ? 3 : 1), plotW + 5, liveY + 3);
+
+      if (hoverCandleIndex >= 0 && hoverCandleIndex < candles.length) {
+        const hx = hoverCandleIndex * step + step / 2;
+        ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+        ctx.beginPath();
+        ctx.moveTo(hx, 0);
+        ctx.lineTo(hx, h);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function setupCanvasInteraction() {
+      const canvas = document.getElementById('forex-canvas');
+      const infoBox = document.getElementById('chart-crosshair-info');
+      if (!canvas || !infoBox) return;
+
+      const handleMove = (clientX) => {
+        const rect = canvas.getBoundingClientRect();
+        const relX = clientX - rect.left;
+        const rightMargin = Math.min(54, Math.max(42, rect.width * 0.15));
+        const plotW = Math.max(60, rect.width - rightMargin);
+        const candles = FOREX_PAIRS[activePair]?.candles || [];
+        if (candles.length === 0) return;
+        const idx = Math.floor((relX / plotW) * candles.length);
+
+        if (idx >= 0 && idx < candles.length) {
+          hoverCandleIndex = idx;
+          const c = candles[idx];
+          const dec = FOREX_PAIRS[activePair].decimals;
+          infoBox.textContent = `O:${c.open.toFixed(dec)} H:${c.high.toFixed(dec)} L:${c.low.toFixed(dec)} C:${c.close.toFixed(dec)}`;
+          infoBox.classList.remove('hidden');
+          drawForexChart();
+        }
+      };
+
+      canvas.addEventListener('mousemove', e => handleMove(e.clientX));
+      canvas.addEventListener('touchmove', e => {
+        if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+      }, { passive: true });
+      canvas.addEventListener('mouseleave', () => {
+        hoverCandleIndex = -1;
+        infoBox.classList.add('hidden');
+        drawForexChart();
+      });
+    }
+
+    // ----------------------------------------------------------------
+    // 9. AI HUB & ACCOUNT ACTIONS
+    // ----------------------------------------------------------------
+    function renderAIAgents() {
+      const list = document.getElementById('ai-agents-list');
+      if (!list) return;
+      list.innerHTML = appState.aiAgents.map(ag => `
+        <div class="p-3 rounded-2xl bg-black/35 border ${ag.active ? 'border-emerald-400/30' : 'border-white/10'} flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full ${ag.active ? 'bg-emerald-400 animate-pulse' : 'bg-gray-500'}"></span>
+              <h4 class="text-xs font-bold text-white">${escapeHtml(ag.name)}</h4>
+            </div>
+            <p class="text-[10px] text-emerald-200/70 mt-0.5">${escapeHtml(ag.role)} &bull; <strong class="text-amber-300">${escapeHtml(ag.yield)}</strong></p>
+          </div>
+          <button type="button" onclick="toggleAIAgent('${ag.id}')" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${ag.active ? 'bg-emerald-500 text-obsidian' : 'bg-white/10 text-emerald-100'}">
+            ${ag.active ? 'Active' : 'Paused'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleAIAgent(id) {
+      const agent = appState.aiAgents.find(a => a.id === id);
+      if (!agent) return;
+      agent.active = !agent.active;
+      saveState(true);
+      renderAIAgents();
+      pushNotification(
+        agent.active ? 'AI Agent Deployed' : 'AI Agent Paused',
+        `${agent.name} is now ${agent.active ? 'running autonomously' : 'on standby'}.`
+      );
+    }
+
+    function copyReferralLink() {
+      const refEl = document.getElementById('aihub-ref-link');
+      const linkText = (refEl ? refEl.textContent : '') || 'https://askwealth.net/?ref=AWG-ADMIN';
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(linkText).catch(() => {});
+        }
+      } catch (_) {}
+
+      const temp = document.createElement('textarea');
+      temp.value = linkText;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+      } catch (_) {}
+      document.body.removeChild(temp);
+      pushNotification('Referral Link Copied', 'Share your AskWealth Generation referral link.');
+    }
+
+    function resetAppDemo() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (_) {}
+      appState = sanitizeState(DEFAULT_STATE);
+      currentLedgerFilter = 'ALL';
+      currentShopCategory = 'All';
+      saveState(false);
+      filterLedger('ALL');
+      setShopCategory('All');
+      renderAllFinancials();
+      renderProducts();
+      renderAIAgents();
+      updateNotifBadge();
+      pushNotification('Vault Reset Complete', 'AskWealth Generation vault reset to $0.00 clean state.');
+    }
+
+    // ----------------------------------------------------------------
+    // 10. REAL-TIME MARKET TICKER LOOP & PWA SERVICE WORKER REGISTRATION
+    // ----------------------------------------------------------------
+    let marketTimerId = null;
+    let swBlobUrl = null;
+
+    function startLiveMarketEngine() {
+      if (marketTimerId) clearInterval(marketTimerId);
+      marketTimerId = setInterval(() => {
+        Object.keys(FOREX_PAIRS).forEach(key => {
+          const info = FOREX_PAIRS[key];
+          if (!info || !Array.isArray(info.candles) || info.candles.length === 0) return;
+          const last = info.candles[info.candles.length - 1];
+          const tick = (Math.random() - 0.48) * info.vol * 0.45;
+          const nextPrice = Math.max(0.0001, last.close + tick);
+
+          last.close = nextPrice;
+          if (nextPrice > last.high) last.high = nextPrice;
+          if (nextPrice < last.low) last.low = Math.max(0.0001, nextPrice);
+          info.price = nextPrice;
+
+          if (Math.random() < 0.16) {
+            info.candles.push({
+              open: nextPrice,
+              high: nextPrice,
+              low: nextPrice,
+              close: nextPrice
+            });
+            if (info.candles.length > 42) info.candles.shift();
+          }
+        });
+
+        // Subtle live XAU spot movement around $75.56/g
+        const baseGold = 75.56;
+        const goldDrift = (Math.random() - 0.49) * 0.08;
+        appState.goldPricePerGram = Number(Math.max(50, (appState.goldPricePerGram || baseGold) + goldDrift).toFixed(2));
+
+        evaluateAutoTpSl();
+        updateForexHeaderUI();
+        renderAllFinancials();
+        const forexTab = document.getElementById('tab-forex');
+        if (forexTab && forexTab.classList.contains('active')) {
+          drawForexChart();
+        }
+      }, 1500);
+    }
+
+    function registerInlineServiceWorker() {
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        const swCode = `
+          const CACHE_NAME = 'awg-askwealth-generation-v1';
+          self.addEventListener('install', e => self.skipWaiting());
+          self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              fetch(e.request).catch(() => caches.match(e.request))
+            );
+          });
+        `;
+        try {
+          const blob = new Blob([swCode], { type: 'application/javascript' });
+          swBlobUrl = URL.createObjectURL(blob);
+          navigator.serviceWorker.register(swBlobUrl)
+            .then(() => {
+              if (swBlobUrl) {
+                URL.revokeObjectURL(swBlobUrl);
+                swBlobUrl = null;
+              }
+            })
+            .catch(() => {});
+        } catch (_) {}
+      }
+    }
+
+    window.addEventListener('online', () => {
+      updateOfflineUI();
+      pushNotification('Connection Restored', 'AskWealth Generation PWA is back online and synced.');
+    });
+    window.addEventListener('offline', () => {
+      updateOfflineUI();
+      pushNotification('Offline Mode Active', 'Working from local AskWealth Generation cache.');
+    });
+    window.addEventListener('resize', () => {
+      resizeForexCanvas();
+      drawForexChart();
+      renderSparkline();
+    });
+
+    function bootApplication() {
+      getStoredUsers();
+      setupFullScreenListeners();
+      initForexCandles();
+      resizeForexCanvas();
+      setupCanvasInteraction();
+      updateForexHeaderUI();
+      updateMarginReq();
+      renderAllFinancials();
+      renderProducts();
+      renderAIAgents();
+      updateOfflineUI();
+      updateNotifBadge();
+      checkExistingSession();
+      updateFullScreenIcon();
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      registerInlineServiceWorker();
+      startLiveMarketEngine();
+    }
+
+    if (document.readyState === 'complete' || document.readyState === 'interactive') {
+      setTimeout(bootApplication, 0);
+    } else {
+      window.addEventListener('DOMContentLoaded', bootApplication, { once: true });
+    }
+  </script>
+</body>
+</html>
